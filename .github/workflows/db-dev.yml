@@ -37,12 +37,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Link the dev project
-        run: npx supabase link --project-ref "$PROJECT_REF"
+      # --remote names the dev project explicitly; without it the CLI
+      # targets a local database.
       - name: Show migrations waiting
-        run: npx supabase migration list
+        run: npx supabase migration list --remote="$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
       - name: Apply migrations
-        run: npx supabase db push --yes
+        run: npx supabase db push --remote="$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
       - name: Apply auth settings
         run: |
           allow="$APP_URL/**,http://localhost:5173/**"
