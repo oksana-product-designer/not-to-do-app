@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not To Do IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design document for Oks to react to and edit
+   IDEA the app's own sitemap, drawn in the landing page's palette, like a product team's IA board
+   PICTURE the sitemap: three zones (signed out, the app, admin) with the app shell across the top
+   COLOUR white ground, Main Black ink, Main Pink for the app zone, Greyish for public, yellow for the running timer
+   TYPE Imbue for titles (landing rule), Inter for everything else
+   LAYOUT title and decision line, then the sitemap full width; nav model, tasks, content model, URLs, questions below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1117);--ink:light-dark(#111827,#f3f4f6);--sub:light-dark(#4b5563,#b6bcc7);--line:light-dark(#e6e6eA,#2a313c);--pink:#ff96ea;--pinkbg:light-dark(#ffe6fa,#3a1f35);--grey:light-dark(#e9e9f4,#1d2230);--yellow:#facc15;--card:light-dark(#fff,#161b24);--dark:light-dark(#111827,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Imbue,Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:12px}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--sub);margin-top:14px}
+.meta{font-size:14px;color:var(--sub);margin-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px}
+.toc a{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+/* sitemap */
+.map{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,4fr) minmax(0,.8fr);gap:12px;margin-top:28px}
+.zone{border-radius:24px;padding:16px}
+.z-pub{background:var(--grey)}
+.z-app{background:var(--pinkbg);border:2px solid var(--pink)}
+.z-adm{background:var(--dark);color:#f3f4f6}
+.zt{font-weight:600;font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.zt span{font-weight:400;color:inherit;opacity:.75}
+.node{background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:8px;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.node.sub{margin-left:16px;position:relative}
+.node.sub::before{content:"";position:absolute;left:-10px;top:-8px;bottom:50%;width:8px;border-left:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);border-bottom-left-radius:6px;opacity:.6}
+.node.top{font-weight:600}
+.node small{display:block;color:var(--sub);font-size:13px;font-weight:400}
+.shell{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border-radius:999px;padding:6px 8px 6px 16px;margin-bottom:14px;font-size:14px}
+.shell b{margin-right:auto;font-weight:600}
+.chip{border-radius:999px;padding:6px 12px;background:var(--grey);white-space:nowrap}
+.chip.run{background:#d92f4d;color:#fff}
+.chip.add{background:var(--pink);color:#111827;font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr);gap:12px}
+.col.util{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start}
+.tent .node{background:transparent;box-shadow:none;border:1.5px dashed var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:1px 8px;background:var(--yellow);color:#111827;margin-left:4px}
+.col.util{border-left:1.5px dashed var(--sub);padding-left:12px}
+.layer{margin-top:6px;border:1.5px dashed var(--ink);border-radius:16px;padding:10px 12px;font-size:14px;background:var(--card)}
+.layer b{font-weight:600}
+.z-adm .node{background:#1f2633;color:#f3f4f6;box-shadow:none}
+.z-adm .node small{color:#c3c8d2}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--sub);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+/* nav model */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:start}
+.frames{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:16px;align-items:end}
+.desk,.phone{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);font-size:13px}
+.desk{display:flex;flex-direction:column;min-height:250px}
+.hdr{display:flex;align-items:center;gap:8px;margin:10px;padding:6px 8px 6px 12px;border-radius:999px;background:var(--grey);flex-wrap:wrap}
+.hdr .lk{display:flex;gap:8px;font-size:12px;margin:0 auto;flex-wrap:wrap}
+.hdr .av{border-radius:999px;background:var(--card);padding:4px 8px}
+.side{background:var(--grey);padding:12px;display:flex;flex-direction:column;gap:4px}
+.side .it{padding:6px 8px;border-radius:8px}
+.side .on{background:var(--card);font-weight:600}
+.side .low{margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.main{padding:12px}
+.tbar{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kan div{background:var(--grey);border-radius:8px;height:120px;padding:6px;font-size:11px;color:var(--sub)}
+.phone{max-width:200px;justify-self:center;width:100%;display:flex;flex-direction:column;height:330px;border-radius:24px}
+.phone .ph{padding:10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.phone .pb{flex:1;padding:10px;color:var(--sub)}
+.phone .tb{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);text-align:center;font-size:10px}
+.phone .tb span{padding:8px 2px}
+.phone .tb .on{font-weight:600}
+.phone .runbar{background:#d92f4d;color:#fff;padding:6px 10px;font-size:12px}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin-bottom:8px}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.ok{color:light-dark(#166534,#86efac)}.warn{color:light-dark(#b45309,#fcd34d)}
+/* content model */
+.ents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ent{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+.ent h3{font-size:15px}
+.ent p{color:var(--sub);margin:0}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q{background:var(--grey);border-radius:16px;padding:16px;font-size:15px}
+.q h3{font-size:16px}
+.q p{margin:0 0 6px;color:var(--sub)}
+.q .rec{color:var(--ink);font-weight:500}
+.alt{background:var(--grey)}
+@media(max-width:1000px){.map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.z-app{grid-column:1/-1;order:-1}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.col.util{border-left:0;padding-left:0;grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr)}.cols,.ents,.qs{grid-template-columns:minmax(0,1fr)}.frames{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td.n{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.chip.run{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.75}}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Not To Do app: information architecture</h1>
+<p class="lede">Three primary places (Dashboard, Not-to-do's, Projects) as links in a top header; Settings and Archive in the avatar menu; one not-to-do modal that opens over any page. While a timer runs, the header shows it, so one click stops it from anywhere.</p>
+<p class="meta">Version 5, 7 December 2026. All open questions answered; decisions listed at the end.</p>
+<nav class="toc" aria-label="Sections"><a href="#sitemap">Sitemap</a><a href="#nav">Navigation model</a><a href="#tasks">Key tasks</a><a href="#model">Content model</a><a href="#urls">URLs</a><a href="#questions">Decisions</a></nav>
+</div>
+</header>
+
+<section class="band" id="sitemap" style="padding-top:0">
+<div class="wrap">
+<h2>Sitemap</h2>
+<p>Two levels deep at most. Everything a signed-in user needs sits within three clicks of the dashboard.</p>
+<div class="map" role="img" aria-label="Sitemap with three zones: signed out pages, the app with Dashboard, Not-to-do's, Projects and Settings, and the admin area">
+  <div class="zone z-pub">
+    <div class="zt">Signed out <span>public</span></div>
+    <div class="node top">Sign up<small>from landing "Start avoiding"</small></div>
+    <div class="node sub">Check your inbox</div>
+    <div class="node sub">Email verified</div>
+    <div class="node top">Log in</div>
+    <div class="node sub">Forgot password</div>
+    <div class="node sub">Reset password</div>
+    <div class="node">Privacy policy</div>
+    <div class="node">Not found</div>
+  </div>
+  <div class="zone z-app">
+    <div class="zt">The app <span>signed in, verified</span></div>
+    <div class="shell"><b>Header, every page: logo, nav links</b><span class="chip run">0:42:10 Stop, while running</span><span class="chip">Avatar menu</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="node top">Dashboard<small>home after log in; greeting, Add New Not-to-do</small></div>
+        <div class="node sub">Today's not-to-do's<small>When is today, plus anything running; first log in: sample, When = today</small></div>
+        <div class="node sub">Your activity<small>top 3 Instead, this week</small></div>
+        <div class="node sub">This week vs last week</div>
+      </div>
+      <div class="col">
+        <div class="node top">Not-to-do's<small>the board; Add New Not-to-do</small></div>
+        <div class="node sub">Board<small>3 status columns, filter by project</small></div>
+      </div>
+      <div class="col">
+        <div class="node top">Projects</div>
+        <div class="node sub">Project list<small>active count, tracked time; archive, rename, delete</small></div>
+        <div class="node sub">Project opens the board, filtered</div>
+      </div>
+      <div class="col tent">
+        <div class="node top">Activity log <span class="tag">maybe MVP</span><small>what you avoided, by day</small></div>
+        <div class="node sub">Sessions by day<small>daily totals, newest first, read only (decided)</small></div>
+        <div class="node sub">Item opens the modal</div>
+      </div>
+      <div class="col util"><div>
+        <div class="node top">Archive<small>via avatar menu</small></div>
+        <div class="node sub">Not-to-dos<small>restore, delete</small></div>
+        <div class="node sub">Projects<small>restore, delete</small></div>
+</div><div>
+        <div class="node top">Settings<small>via avatar menu</small></div>
+        <div class="node sub">Profile<small>name, avatar</small></div>
+        <div class="node sub">Password</div>
+        <div class="node sub">Instead activities<small>rename, delete your custom ones; create inline in the picker</small></div>
+        <div class="node sub">Delete account</div>
+      </div></div>
+    </div>
+    <div class="layer"><b>Not-to-do modal</b> (dialog over the current page, decided 7 December; full screen on phones): create, edit fields, start and stop, edit tracked time, complete, archive, delete. Opens from Add New Not-to-do, any card on Dashboard or Board, the activity log, and a deep link.</div>
+  </div>
+  <div class="zone z-adm">
+    <div class="zt">Admin <span>own link, /admin</span></div>
+    <div class="node">Own header: Users, Metrics, Log out. No links to or from the app.</div>
+    <div class="node top">Users<small>search by email, disable, delete</small></div>
+    <div class="node top">Metrics<small>registered, WAU</small></div>
+    <div class="node">Others get Not found</div>
+  </div>
+</div>
+<div class="legend"><span><i style="background:var(--pink)"></i>App zone</span><span><i style="background:#d92f4d"></i>Running timer, global</span><span><i style="border:1.5px dashed var(--ink)"></i>Overlay, no page of its own</span><span><i style="border-left:1.5px dashed var(--sub);border-radius:0"></i>Utility, low frequency</span></div>
+</div>
+</section>
+
+<section class="band alt" id="nav">
+<div class="wrap two">
+<div>
+<h2>Navigation model</h2>
+<ul class="plain">
+<li><b>Global:</b> centred links in the header pill on desktop: Dashboard, Not-to-do's, Projects, and Activity log if it ships. The design's Analytics and Upgrade Plan stay out, as the PRD says. Bottom tab bar on phones: Home, Board, Projects, Log, Me, with a slim running timer bar above it.</li>
+<li><b>Page actions:</b> Add New Not-to-do sits in the page header on Dashboard and Not-to-do's, next to the title, as in the design. Projects has New project in the same spot.</li>
+<li><b>Running timer:</b> the card's Start Avoiding button shows the running time. Only one timer runs per user, so a compact chip also appears in the header while it runs, between the links and the avatar, and stops it from any page.</li>
+<li><b>Utility:</b> avatar menu holds Archive, Settings and Log out. Settings uses tabs: Profile, Password, Instead activities, Delete account.</li>
+<li><b>Archive:</b> its own page, from the avatar menu (in Me on phones). Two tabs: Not-to-dos and Projects. Low traffic, so it stays out of the header links.</li>
+<li><b>Local:</b> on Not-to-do's, the project filter. On Projects, rows open the board with that filter set. Decided 7 December: no separate project board.</li>
+<li><b>Contextual:</b> cards open the not-to-do modal; every card has a menu to change status, on the dashboard and the board; Instead picker lets you create a custom activity inline; an empty Today links to Add.</li>
+<li><b>Wayfinding:</b> active nav item, page title, and the filter shown as a removable chip. The modal closes back to the page you came from and returns focus to the card that opened it.</li>
+<li><b>Admin:</b> a separate area at its own link (/admin) with its own header. The app never links to it, so the two views never mix. Bookmark it.</li>
+</ul>
+</div>
+<div class="frames" aria-hidden="true">
+  <div class="desk">
+    <div class="hdr"><b>NT</b><span class="lk"><u>Dashboard</u><span>Not-to-do's</span><span>Projects</span><span style="opacity:.6">Activity log</span></span><span class="chip run">0:42:10</span><span class="av">Oks</span></div>
+    <div class="main"><div class="tbar"><b style="margin-right:auto">Today's Not-to-do's</b><span class="chip add">Add New Not-to-do</span></div>
+      <div class="kan"><div>Your Activity</div><div>Today's cards</div><div>Week total</div></div></div>
+  </div>
+  <div class="phone">
+    <div class="ph"><b>Dashboard</b><span class="chip add">Add</span></div>
+    <div class="pb">Today's not-to-do's</div>
+    <div class="runbar">Video gaming 0:42:10 Stop</div>
+    <div class="tb"><span class="on">Home</span><span>Board</span><span>Projects</span><span style="opacity:.6">Log</span><span>Me</span></div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band" id="tasks">
+<div class="wrap">
+<h2>Key tasks and their paths</h2>
+<p>Designed from tasks inward. Clicks counted from the dashboard.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Task</th><th>Path</th><th>Clicks</th><th>Frequency</th></tr></thead>
+<tbody>
+<tr><td>Start avoiding a today item</td><td>Dashboard card, Start avoiding</td><td class="n">1</td><td>Many times a day</td></tr>
+<tr><td>Stop the running timer</td><td>Card button, or header chip from any page</td><td class="n">1</td><td>Many times a day</td></tr>
+<tr><td>Add a not-to-do</td><td>Add New Not-to-do on the page, fill modal, Save</td><td class="n">2</td><td>Daily</td></tr>
+<tr><td>Mark Successfully Avoided</td><td>Card menu on Dashboard or Board, Complete (or drag on the board)</td><td class="n">2</td><td>Daily</td></tr>
+<tr><td>See what I avoided yesterday</td><td>Activity log (tentative)</td><td class="n">1</td><td>Daily</td></tr>
+<tr><td>See one project's not-to-dos</td><td>Projects, project row</td><td class="n">2</td><td>Weekly</td></tr>
+<tr><td>Correct tracked time</td><td>Card, modal, edit time</td><td class="n">3</td><td>Weekly</td></tr>
+<tr><td>Archive a project</td><td>Projects, row menu, Archive</td><td class="n">3</td><td>Rare</td></tr>
+<tr><td>Restore an archived item</td><td>Archive, pick tab, Restore</td><td class="n">3</td><td>Rare</td></tr>
+<tr><td>Add a custom Instead activity</td><td>Inline in the Instead picker, or Settings, Instead activities</td><td class="n">1 to 3</td><td>Rare</td></tr>
+<tr><td>Change password</td><td>Avatar, Settings, Password</td><td class="n">3</td><td>Rare</td></tr>
+<tr><td>Delete account</td><td>Avatar, Settings, Delete account, enter password</td><td class="n">4</td><td>Once</td></tr>
+<tr><td>Admin: find a user</td><td>Open /admin, Users, search</td><td class="n">3</td><td>Weekly</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="model">
+<div class="wrap">
+<h2>Content model</h2>
+<p>What the screens show and how the objects connect. Fields follow PRD section 6.</p>
+<div class="ents">
+<div class="ent"><h3>User</h3><p>Name, email, avatar, role (user or admin). Owns everything below.</p></div>
+<div class="ent"><h3>Not-to-do</h3><p>Title, When, Estimation, status (3), archived flag. Belongs to 0 or 1 project, has exactly 1 Instead activity, has many sessions.</p></div>
+<div class="ent"><h3>Project</h3><p>Name, unique per user, archived flag. Has many not-to-dos. Deleting moves them to No project. Archiving archives its not-to-dos with it; restoring brings them back.</p></div>
+<div class="ent"><h3>Instead activity</h3><p>Name, emoji, preset (30, read only) or custom. Used by many not-to-dos.</p></div>
+<div class="ent"><h3>Tracking session</h3><p>Start, end (empty while running). At most one running per user. Drives the card button, the header chip and the activity log.</p></div>
+<div class="ent"><h3>Time adjustment</h3><p>Signed minutes, dated today. Created when the user edits tracked time.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="urls">
+<div class="wrap">
+<h2>URL map</h2>
+<p>Flat and readable. The modal and filters live in the URL so a link or a refresh lands in the same place.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>URL</th><th>Screen</th><th>Access</th></tr></thead>
+<tbody>
+<tr><td><code>/signup</code>, <code>/verify</code></td><td>Sign up, check inbox, verified</td><td>Public</td></tr>
+<tr><td><code>/login</code>, <code>/forgot</code>, <code>/reset</code></td><td>Log in, reset password</td><td>Public</td></tr>
+<tr><td><code>/privacy</code></td><td>Privacy policy</td><td>Public</td></tr>
+<tr><td><code>/</code></td><td>Dashboard</td><td>Signed in</td></tr>
+<tr><td><code>/not-to-dos?project=design</code></td><td>Board, optional project filter</td><td>Signed in</td></tr>
+<tr><td><code>/archive</code>, <code>/archive/projects</code></td><td>Archive: not-to-dos, projects</td><td>Signed in</td></tr>
+<tr><td><code>/not-to-dos/new</code>, <code>/not-to-dos/:id</code></td><td>Modal over the current page</td><td>Signed in</td></tr>
+<tr><td><code>/projects</code></td><td>Project list</td><td>Signed in</td></tr>
+<tr><td><code>/log</code></td><td>Activity log (tentative)</td><td>Signed in</td></tr>
+<tr><td><code>/settings/profile</code>, <code>/password</code>, <code>/activities</code>, <code>/account</code></td><td>Settings tabs</td><td>Signed in</td></tr>
+<tr><td><code>/admin/users</code>, <code>/admin/metrics</code></td><td>Admin</td><td>Admin role, else Not found</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="questions">
+<div class="wrap">
+<h2>Decisions</h2>
+<p>All open questions are answered. Decided by Oks, 6 and 7 December 2026.</p>
+<ul class="plain">
+<li>Projects: a project row opens the Not-to-do's board filtered by it. No separate project board.</li>
+<li>Not-to-do create and edit: a modal over the current page, full screen on phones.</li>
+<li>Archive: its own page for not-to-dos and projects, from the avatar menu. Archiving a project archives its not-to-dos; restoring brings them back.</li>
+<li>Activity log (maybe MVP): tracking sessions grouped by day, read only. Not an event feed.</li>
+<li>Running timer: on its card, plus a chip in the header only while it runs.</li>
+<li>Today's not-to-do's: When is today, plus anything running. No tomorrow cards.</li>
+<li>Onboarding sample: When = today, so it shows on the first dashboard.</li>
+<li>Instead activities: create inline in the picker; rename and delete in Settings.</li>
+<li>Admin: a separate area at /admin with its own header. The app does not link to it.</li>
+<li>Phones: bottom tab bar (Home, Board, Projects, Log, Me) with a slim running timer bar above it.</li>
+<li>Label: Not-to-do's, as in the design. Analytics and Upgrade Plan stay out of the MVP.</li>
+</ul>
+</div>
+</section>
+</body>
+</html>
