@@ -22,7 +22,7 @@ jobs:
       APP_URL: https://not-to-do-app.vercel.app
       # Vercel preview addresses for this project only, so verification and
       # reset links from a preview land back on that preview.
-      PREVIEW_URLS: ${{ vars.VERCEL_PREVIEW_URLS }}
+      PREVIEW_URLS: https://not-to-do-app-*-oksanap974-2933s-projects.vercel.app/**
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
