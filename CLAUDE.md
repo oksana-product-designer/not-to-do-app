@@ -60,7 +60,7 @@ npx supabase start          local Supabase (Docker), for tests
 npx supabase db reset       rebuild local database from migrations + seed
 npx supabase migration new <name>   new migration file
 npx supabase gen types typescript > src/lib/database.types.ts   after every migration (CI checks it)
-gh workflow run db-dev.yml  apply migrations and auth settings to not-to-do-dev
+gh workflow run db-dev.yml  apply migrations and auth settings to not-to-do-dev (also runs by itself on pull requests that change supabase/migrations/)
 ```
 
 `npm run dev` talks to the `not-to-do-dev` project through `.env.local` (copy `.env.example`). `npm test` needs local Supabase running: the privacy tests in `tests/privacy/` refuse any address that isn't local.
