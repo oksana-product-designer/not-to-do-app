@@ -1,0 +1,3 @@
+-- Local test data only. Runs after migrations on `npx supabase db reset`.
+-- Empty for now: privacy tests create their own users. Presets live in a
+-- migration, so every database gets them.

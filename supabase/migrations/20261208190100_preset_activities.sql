@@ -1,0 +1,35 @@
+-- The 30 preset Instead activities (PRD section 6), from the landing page's
+-- Ways out section (src/data/ways-out.js in the not-to-do repo).
+-- Emojis are proposed copy, pending Oks's OK (pull request for s2).
+-- Presets have no user_id, so RLS makes them read only for everyone.
+insert into public.activities (user_id, name, emoji) values
+  (null, 'Researching keyboards', '⌨️'),
+  (null, 'One more video', '📺'),
+  (null, 'Coffee number four', '☕'),
+  (null, 'Video gaming', '🎮'),
+  (null, 'Renaming files', '🗂️'),
+  (null, 'Checking the build again', '🔁'),
+  (null, 'Online shopping', '🛍️'),
+  (null, 'Reading the whole thread', '🧵'),
+  (null, 'Desk plant care', '🪴'),
+  (null, 'Reorganizing desktop icons', '🖥️'),
+  (null, 'Watching Netflix', '🍿'),
+  (null, 'Snack run', '🥨'),
+  (null, 'Scrolling the internet', '📱'),
+  (null, 'Meeting about the meeting', '📅'),
+  (null, 'Updating the status to busy', '🔴'),
+  (null, 'Inbox zero, sort of', '📥'),
+  (null, 'Sharpening pencils', '✏️'),
+  (null, 'Wikipedia rabbit hole', '🐇'),
+  (null, 'Cleaning the keyboard', '🧽'),
+  (null, 'Planning the vacation', '🏖️'),
+  (null, 'Changing the wallpaper', '🖼️'),
+  (null, 'Testing the new font', '🔤'),
+  (null, 'Watering the plant again', '💧'),
+  (null, 'Reading the terms', '📜'),
+  (null, 'Checking the weather', '🌦️'),
+  (null, 'Tidying the cables', '🔌'),
+  (null, 'Rewatching a trailer', '🎬'),
+  (null, 'Comparing chairs', '🪑'),
+  (null, 'Water refill', '🚰'),
+  (null, 'One more coffee', '🫖');

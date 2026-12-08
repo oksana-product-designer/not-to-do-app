@@ -1,0 +1,10 @@
+{
+  // Privacy tests run in Node against local Supabase, so they get Node types
+  // and stay out of the browser app's config.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.privacy.tsbuildinfo",
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["tests/privacy", "src/lib/database.types.ts"]
+}

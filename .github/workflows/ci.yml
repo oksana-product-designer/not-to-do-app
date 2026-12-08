@@ -1,6 +1,7 @@
 # Runs on every pull request and on main: type check, lint, unit tests,
 # browser tests, build. A red check means the PR is not ready to merge.
-# Local Supabase and the privacy tests join this file in the database step.
+# Privacy tests run against a local Supabase started inside the job and
+# thrown away after it, never against dev or prod (architecture.md 9).
 name: CI
 
 on:
@@ -27,7 +28,13 @@ jobs:
         run: npm run typecheck
       - name: Lint
         run: npm run lint
-      - name: Unit tests
+      - name: Start local Supabase
+        run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,postgres-meta
+      - name: Database types match the migrations
+        run: |
+          npx supabase gen types typescript 2>/dev/null > /tmp/database.types.ts
+          diff -u src/lib/database.types.ts /tmp/database.types.ts || (echo "Run: npx supabase gen types typescript > src/lib/database.types.ts" && exit 1)
+      - name: Unit and privacy tests
         run: npm test
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
