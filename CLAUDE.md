@@ -53,15 +53,17 @@ npm run build               production build into dist/
 npm run preview             serve dist/ locally
 ```
 
-Added in the database step (not set up yet):
+Database (set up 2026-12-08):
 
 ```
 npx supabase start          local Supabase (Docker), for tests
 npx supabase db reset       rebuild local database from migrations + seed
 npx supabase migration new <name>   new migration file
+npx supabase gen types typescript > src/lib/database.types.ts   after every migration (CI checks it)
+gh workflow run db-dev.yml  apply migrations and auth settings to not-to-do-dev
 ```
 
-Once Supabase exists, `npm run dev` talks to the `not-to-do-dev` project and `npm test` needs local Supabase running.
+`npm run dev` talks to the `not-to-do-dev` project through `.env.local` (copy `.env.example`). `npm test` needs local Supabase running: the privacy tests in `tests/privacy/` refuse any address that isn't local.
 
 Playwright browsers: run `npx playwright install chromium` once. In a cloud session with Chromium already installed, set `PW_CHROMIUM_PATH` to its path instead.
 

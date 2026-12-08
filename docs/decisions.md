@@ -2,6 +2,16 @@
 
 Log of decisions for the Not To Do web app, newest first. Each entry: date, decision, reason.
 
+## 2026-12-08: Database and auth (s2)
+
+- All six tables from architecture.md section 4 in one migration, each with row level security: a user reads and writes only their own rows. Reason: architecture.md section 5.
+- `not_to_dos` points at a project of the same user only (composite foreign key), and its Instead activity must be a preset or the same user's own (trigger). Sessions and adjustments point at a not-to-do of the same user. Reason: RLS alone would let someone attach another user's id they somehow learned.
+- The 30 presets live in a migration, so dev, prod and local all get them. Emojis are proposed copy and need Oks's OK.
+- The browser uses Supabase's publishable key (`sb_publishable_...`), the newer name for the anon key. Same rights, limited by RLS.
+- Migrations reach dev through the "Apply database to dev" GitHub Action, with the access token and database password stored as repo secrets by Oks. The same Action sets the hosted auth settings (confirm email, 8 character passwords, 1 hour links, allowed redirect addresses), so they are written down in the repo. The Supabase GitHub integration on the app repo stays on; after merge it finds nothing new.
+- Email: Supabase's built-in test mailer until Resend and the is-a.dev domain are set up. It sends only to members of the Supabase team, a few an hour.
+- Not in this step, on purpose: timer, stats, onboarding and admin functions, the avatars bucket. Each comes with its own story.
+
 ## 2026-12-08: Repo setup
 
 - Scaffolded with Vite's React + TypeScript template: React 19, Vite 8, TypeScript 7 in strict mode, plus `noUncheckedIndexedAccess`. Reason: architecture.md section 2.
