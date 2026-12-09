@@ -4,8 +4,7 @@ test('the components preview loads with fonts and tokens', async ({ page }) => {
   await page.goto('/_components')
   await expect(page.getByRole('heading', { level: 1, name: 'Components' })).toBeVisible()
   // tokens.css is applied: the page background reads --color-surface-page.
-  const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  expect(background).toBe('rgb(234, 243, 255)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(234, 243, 255)')
 })
 
 test('the log in card works by keyboard', async ({ page }) => {
