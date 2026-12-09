@@ -1,0 +1,93 @@
+/* design.md 6.1. Hover and pressed layer an overlay over the fill:
+   no shadow, lift or shrink. */
+.button {
+  --button-bg: transparent;
+  --button-border: transparent;
+  --button-text: var(--color-text-primary);
+  --button-overlay: transparent;
+  --button-overlay-hover: var(--color-overlay-hover);
+  --button-overlay-pressed: var(--color-overlay-pressed);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-button-height);
+  padding: 0 var(--button-padding-x);
+  border: var(--size-border) solid var(--button-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--button-bg);
+  background-image: linear-gradient(var(--button-overlay), var(--button-overlay));
+  color: var(--button-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  --button-overlay: var(--button-overlay-hover);
+}
+
+.button:active {
+  --button-overlay: var(--button-overlay-pressed);
+}
+
+.primary {
+  --button-bg: var(--button-primary-bg);
+}
+
+.secondary {
+  --button-bg: var(--button-secondary-bg);
+}
+
+.outlined {
+  --button-border: var(--button-outlined-border);
+}
+
+.danger {
+  --button-border: var(--button-danger-border);
+  --button-text: var(--button-danger-text);
+  --button-overlay-hover: var(--color-overlay-danger-hover);
+  --button-overlay-pressed: var(--color-overlay-danger-pressed);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  --button-bg: var(--button-disabled-bg);
+  --button-border: transparent;
+  --button-text: var(--button-disabled-text);
+  --button-overlay: transparent;
+  cursor: not-allowed;
+}
+
+.compact {
+  min-height: var(--size-button-compact-height);
+  padding: 0 var(--button-compact-padding-x);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Icon only: a round 44px target with no fill until hovered. */
+.iconButton {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-micro) var(--ease-standard);
+}
+
+.iconButton:hover {
+  background-color: var(--color-overlay-hover);
+}
+
+.iconButton:active {
+  background-color: var(--color-overlay-pressed);
+}

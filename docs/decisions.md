@@ -2,6 +2,17 @@
 
 Log of decisions for the Not To Do web app, newest first. Each entry: date, decision, reason.
 
+## 2026-12-09: Tokens and base components
+
+- `src/styles/tokens.css` holds every value from design.md, phone first with tablet and desktop overrides. Text styles are `.type-*` classes in `base.css`; each sets its default color role.
+- Added from Paper's approved choices (design.md updated): danger overlays 8% and 16%, link hover underline 2px, callout fill yellow at 20%, field height 44px, checkbox 20px.
+- Component tokens (`--button-*`, `--field-*`, `--checkbox-*`, `--callout-bg`, `--dialog-*`) point at roles, so components never read primitives.
+- Proposed, until Oks designs them: field hover border in primary text color, disabled field on the neutral fill, placeholder in secondary text (the subtle gray fails AA), callout padding 16px, auth card padding 24px on phones.
+- Fonts from Google Fonts (Imbue 600, Spline Sans 400/500/600, `display=swap`) with fallbacks sized from the font files, so text does not jump on load.
+- Auth background: the landing page's sky-and-hills still as a placeholder until the app's own photo exists.
+- `/_components` and `/_components/auth` are design check pages, not linked and not in the IA, marked noindex. Remove them when they stop being useful.
+- Icons are inline SVG in `src/components/Icon`, drawn on a 24px grid with a 1.5px stroke. No icon library.
+
 ## 2026-12-08: Database and auth (s2)
 
 - All six tables from architecture.md section 4 in one migration, each with row level security: a user reads and writes only their own rows. Reason: architecture.md section 5.

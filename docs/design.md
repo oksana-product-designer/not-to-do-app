@@ -69,6 +69,9 @@ Dropped (landing only): hero and statement sizes, `--text-number-l` and `-xl`, t
 | `--color-overlay-hover` | gray-900 at 10% | hover, layered over the fill |
 | `--color-overlay-pressed` | gray-900 at 20% | pressed, layered over the fill |
 | `--color-overlay-scrim` | gray-900 at 35% | behind dialogs (proposed) |
+| `--color-overlay-danger-hover` | red-500 at 8% | Danger button hover (Paper, approved 2026-12-08) |
+| `--color-overlay-danger-pressed` | red-500 at 16% | Danger button pressed (Paper, approved 2026-12-08) |
+| `--color-surface-highlight-subtle` | yellow-400 at 20% | callouts (Paper) |
 | `--color-focus-ring` | gray-900 | keyboard focus |
 
 `--color-accent-highlight` from the landing page becomes `--color-surface-highlight`: in the app it fills a whole card, so it is a surface.
@@ -135,6 +138,7 @@ Other text tokens:
 |---|---|---|
 | `--font-numeric` | tabular-nums | every changing number (timer, tracked time, totals), so digits do not shift |
 | `--underline-thickness` | 1px | links, active nav |
+| `--underline-thickness-hover` | 2px | link hover (Paper, approved 2026-12-08) |
 | `--underline-offset` | 3px | |
 | `--measure-text` | 60ch | maximum line length for paragraphs (dialogs, empty states, privacy page) |
 
@@ -239,6 +243,8 @@ Sizes:
 | `--size-button-height` | 56px | standard button |
 | `--size-button-compact-height` | 44px | compact button, header |
 | `--size-timer-button-height` | 36px | timer button in cards |
+| `--size-field-height` | 44px | text fields (6.15) |
+| `--size-checkbox` | 20px | checkbox box (6.15) |
 | `--size-touch-target` | 44px | minimum hit area; the 36px timer button gets a 44px hit area |
 | `--size-avatar-s` | 32px | header avatar, icon circle |
 | `--size-avatar-m` | 56px | greeting avatar |
