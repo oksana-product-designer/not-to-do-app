@@ -1,0 +1,12 @@
+.link {
+  color: var(--color-text-primary);
+  font-weight: var(--type-link-weight);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  border-radius: var(--space-1); /* softens the focus ring around the text */
+}
+
+.link:hover {
+  text-decoration-thickness: var(--underline-thickness-hover);
+}

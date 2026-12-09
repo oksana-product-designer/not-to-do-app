@@ -1,0 +1,44 @@
+/* Placeholder background: the landing page's sky-and-hills still, until the
+   app's own background photo exists. --color-surface-page shows while it loads. */
+.page {
+  --auth-background: url('/images/auth-background.jpg');
+
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-6) var(--layout-page-padding-x);
+  background: var(--color-surface-page) var(--auth-background) center bottom / cover no-repeat;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dialog-gap);
+  width: 100%;
+  max-width: var(--size-dialog-width);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--dialog-bg);
+  box-shadow: var(--shadow-float);
+}
+
+/* Title with a 1px rule 16px under it, as in the dialog header. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--size-border) solid var(--color-border-rule);
+}
+
+.footer {
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--dialog-padding);
+  }
+}

@@ -1,0 +1,16 @@
+.icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  flex: none;
+  stroke: currentColor;
+  stroke-width: var(--size-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sits next to 12px text, so it matches the 16px line. */
+.small {
+  width: var(--line-height-caption);
+  height: var(--line-height-caption);
+  stroke-width: 2px;
+}

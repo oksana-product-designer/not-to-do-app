@@ -1,0 +1,92 @@
+/* Layout of the preview page only. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  max-width: var(--layout-content-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--layout-page-padding-x) var(--space-9);
+  background: var(--color-surface-default);
+  min-height: 100vh;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--size-border) solid var(--color-border-subtle);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.styles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.styleRow {
+  display: grid;
+  gap: var(--space-1);
+  align-items: baseline;
+}
+
+.styleRow dd {
+  margin: 0;
+}
+
+/* Inverse styles need a dark ground to be seen. */
+.styleRow :global(.type-number-timer),
+.styleRow :global(.type-toast) {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-inverse);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--size-dialog-width);
+}
+
+@media (min-width: 768px) {
+  .styleRow {
+    grid-template-columns: 160px 1fr;
+  }
+
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

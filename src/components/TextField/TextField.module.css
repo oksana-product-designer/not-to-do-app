@@ -1,0 +1,89 @@
+/* design.md 6.15: 44px pill, 1px strong border, 12px sides,
+   label 8px above, hint or error under. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--size-field-height);
+  border: var(--size-border) solid var(--field-border);
+  border-radius: var(--radius-pill);
+  background: var(--field-bg);
+  color: var(--color-text-primary);
+}
+
+.control:hover {
+  border-color: var(--field-border-hover);
+}
+
+/* The ring sits on the pill, not on the bare input inside it. */
+.control:has(.input:focus-visible) {
+  outline: var(--size-focus-ring) solid var(--color-focus-ring);
+  outline-offset: var(--offset-focus-ring);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--field-padding-x);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--field-placeholder);
+  opacity: 1;
+}
+
+.icon {
+  margin-left: var(--field-padding-x);
+  color: var(--color-text-secondary);
+}
+
+.withIcon .input {
+  padding-left: var(--space-2);
+}
+
+/* The eye button's 44px target fills the field's height on the right. */
+.toggle {
+  flex: none;
+  margin-right: calc(var(--size-border) * -1);
+}
+
+.withToggle .input {
+  padding-right: 0;
+}
+
+.invalid,
+.invalid:hover {
+  border-color: var(--field-border-error);
+}
+
+.disabled,
+.disabled:hover {
+  border-color: transparent;
+  background: var(--field-disabled-bg);
+  color: var(--field-disabled-text);
+}
+
+.disabled .input {
+  cursor: not-allowed;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
