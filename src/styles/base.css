@@ -1,22 +1,91 @@
-/* Reset only. Type styles, colors and the focus ring come with tokens.css
-   in the tokens step (design.md). */
+/* Reset, fonts, the focus ring and the text style classes.
+   Every value comes from tokens.css (imported first in main.tsx). */
+
+/* Fallback fonts sized to match the web fonts, so text does not jump when
+   Spline Sans and Imbue arrive (metrics measured from the font files). */
+@font-face {
+  font-family: 'Spline Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 98.9%;
+  ascent-override: 97.5%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Imbue Fallback';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 77.5%;
+  ascent-override: 122.6%;
+  descent-override: 32.3%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  min-height: 100vh;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-text);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line-height);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--size-focus-ring) solid var(--color-focus-ring);
+  outline-offset: var(--offset-focus-ring);
+}
+
+/* Present for screen readers, invisible on screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -27,4 +96,279 @@ svg {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------- Text styles (design.md 3.2) ----------
+   One class per style. Each sets the family, the four style tokens and the
+   style's default color role. */
+
+.type-title-page {
+  font-family: var(--font-display);
+  font-size: var(--type-title-page-size);
+  font-weight: var(--type-title-page-weight);
+  line-height: var(--type-title-page-line-height);
+  letter-spacing: var(--type-title-page-tracking);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.type-title-section {
+  font-family: var(--font-display);
+  font-size: var(--type-title-section-size);
+  font-weight: var(--type-title-section-weight);
+  line-height: var(--type-title-section-line-height);
+  letter-spacing: var(--type-title-section-tracking);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.type-heading-l {
+  font-family: var(--font-text);
+  font-size: var(--type-heading-l-size);
+  font-weight: var(--type-heading-l-weight);
+  line-height: var(--type-heading-l-line-height);
+  letter-spacing: var(--type-heading-l-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-heading-m {
+  font-family: var(--font-text);
+  font-size: var(--type-heading-m-size);
+  font-weight: var(--type-heading-m-weight);
+  line-height: var(--type-heading-m-line-height);
+  letter-spacing: var(--type-heading-m-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-heading-s {
+  font-family: var(--font-text);
+  font-size: var(--type-heading-s-size);
+  font-weight: var(--type-heading-s-weight);
+  line-height: var(--type-heading-s-line-height);
+  letter-spacing: var(--type-heading-s-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-title-card {
+  font-family: var(--font-text);
+  font-size: var(--type-title-card-size);
+  font-weight: var(--type-title-card-weight);
+  line-height: var(--type-title-card-line-height);
+  letter-spacing: var(--type-title-card-tracking);
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.type-number-xl {
+  font-family: var(--font-text);
+  font-size: var(--type-number-xl-size);
+  font-weight: var(--type-number-xl-weight);
+  line-height: var(--type-number-xl-line-height);
+  letter-spacing: var(--type-number-xl-tracking);
+  color: var(--color-text-primary);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.type-number-l {
+  font-family: var(--font-text);
+  font-size: var(--type-number-l-size);
+  font-weight: var(--type-number-l-weight);
+  line-height: var(--type-number-l-line-height);
+  letter-spacing: var(--type-number-l-tracking);
+  color: var(--color-text-primary);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.type-number-m {
+  font-family: var(--font-text);
+  font-size: var(--type-number-m-size);
+  font-weight: var(--type-number-m-weight);
+  line-height: var(--type-number-m-line-height);
+  letter-spacing: var(--type-number-m-tracking);
+  color: var(--color-text-primary);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.type-number-s {
+  font-family: var(--font-text);
+  font-size: var(--type-number-s-size);
+  font-weight: var(--type-number-s-weight);
+  line-height: var(--type-number-s-line-height);
+  letter-spacing: var(--type-number-s-tracking);
+  color: var(--color-text-primary);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.type-number-timer {
+  font-family: var(--font-text);
+  font-size: var(--type-number-timer-size);
+  font-weight: var(--type-number-timer-weight);
+  line-height: var(--type-number-timer-line-height);
+  letter-spacing: var(--type-number-timer-tracking);
+  color: var(--color-text-inverse);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.type-body {
+  font-family: var(--font-text);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line-height);
+  letter-spacing: var(--type-body-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-body-medium {
+  font-family: var(--font-text);
+  font-size: var(--type-body-medium-size);
+  font-weight: var(--type-body-medium-weight);
+  line-height: var(--type-body-medium-line-height);
+  letter-spacing: var(--type-body-medium-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-body-muted {
+  font-family: var(--font-text);
+  font-size: var(--type-body-muted-size);
+  font-weight: var(--type-body-muted-weight);
+  line-height: var(--type-body-muted-line-height);
+  letter-spacing: var(--type-body-muted-tracking);
+  color: var(--color-text-secondary);
+}
+
+.type-small {
+  font-family: var(--font-text);
+  font-size: var(--type-small-size);
+  font-weight: var(--type-small-weight);
+  line-height: var(--type-small-line-height);
+  letter-spacing: var(--type-small-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-label {
+  font-family: var(--font-text);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line-height);
+  letter-spacing: var(--type-label-tracking);
+  color: var(--color-text-secondary);
+}
+
+.type-value {
+  font-family: var(--font-text);
+  font-size: var(--type-value-size);
+  font-weight: var(--type-value-weight);
+  line-height: var(--type-value-line-height);
+  letter-spacing: var(--type-value-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-button {
+  font-family: var(--font-text);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line-height);
+  letter-spacing: var(--type-button-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-nav {
+  font-family: var(--font-text);
+  font-size: var(--type-nav-size);
+  font-weight: var(--type-nav-weight);
+  line-height: var(--type-nav-line-height);
+  letter-spacing: var(--type-nav-tracking);
+  color: var(--color-text-muted);
+}
+
+.type-input {
+  font-family: var(--font-text);
+  font-size: var(--type-input-size);
+  font-weight: var(--type-input-weight);
+  line-height: var(--type-input-line-height);
+  letter-spacing: var(--type-input-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-input-label {
+  font-family: var(--font-text);
+  font-size: var(--type-input-label-size);
+  font-weight: var(--type-input-label-weight);
+  line-height: var(--type-input-label-line-height);
+  letter-spacing: var(--type-input-label-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-helper {
+  font-family: var(--font-text);
+  font-size: var(--type-helper-size);
+  font-weight: var(--type-helper-weight);
+  line-height: var(--type-helper-line-height);
+  letter-spacing: var(--type-helper-tracking);
+  color: var(--color-text-secondary);
+}
+
+.type-error {
+  font-family: var(--font-text);
+  font-size: var(--type-error-size);
+  font-weight: var(--type-error-weight);
+  line-height: var(--type-error-line-height);
+  letter-spacing: var(--type-error-tracking);
+  color: var(--color-text-danger);
+}
+
+.type-caption {
+  font-family: var(--font-text);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line-height);
+  letter-spacing: var(--type-caption-tracking);
+  color: var(--color-text-secondary);
+}
+
+.type-tag {
+  font-family: var(--font-text);
+  font-size: var(--type-tag-size);
+  font-weight: var(--type-tag-weight);
+  line-height: var(--type-tag-line-height);
+  letter-spacing: var(--type-tag-tracking);
+  color: var(--color-text-primary);
+}
+
+.type-badge {
+  font-family: var(--font-text);
+  font-size: var(--type-badge-size);
+  font-weight: var(--type-badge-weight);
+  line-height: var(--type-badge-line-height);
+  letter-spacing: var(--type-badge-tracking);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.type-overline {
+  font-family: var(--font-text);
+  font-size: var(--type-overline-size);
+  font-weight: var(--type-overline-weight);
+  line-height: var(--type-overline-line-height);
+  letter-spacing: var(--type-overline-tracking);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.type-tab-bar {
+  font-family: var(--font-text);
+  font-size: var(--type-tab-bar-size);
+  font-weight: var(--type-tab-bar-weight);
+  line-height: var(--type-tab-bar-line-height);
+  letter-spacing: var(--type-tab-bar-tracking);
+  color: var(--color-text-muted);
+}
+
+.type-toast {
+  font-family: var(--font-text);
+  font-size: var(--type-toast-size);
+  font-weight: var(--type-toast-weight);
+  line-height: var(--type-toast-line-height);
+  letter-spacing: var(--type-toast-tracking);
+  color: var(--color-text-inverse);
 }

@@ -1,0 +1,368 @@
+/* Design tokens for the Not To Do web app.
+   Source: docs/design.md (approved 2026-12-07) and the Paper file "Nimble honey".
+   Three color tiers: primitives (values only), semantic roles, component tokens.
+   Components read roles and component tokens, never primitives.
+   Sizes are written phone first; tablet (768) and desktop (1280) override below. */
+
+:root {
+  /* ---------- Color: primitives (2.1) ---------- */
+  --color-white: #ffffff;
+  --color-gray-100: #e9e9f4;
+  --color-gray-200: #e6e6ea;
+  --color-gray-400: #888888;
+  --color-gray-450: #6b7280;
+  --color-gray-500: #4b5563;
+  --color-gray-900: #111827;
+  --color-blue-50: #f3f7fc;
+  --color-blue-100: #eaf3ff;
+  --color-pink-400: #ff96ea;
+  --color-yellow-400: #facc15;
+  --color-red-500: #d92f4d;
+  --color-black: #000000;
+
+  /* ---------- Color: semantic roles (2.2) ---------- */
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-500);
+  --color-text-muted: var(--color-gray-450);
+  --color-text-subtle: var(--color-gray-400);
+  --color-text-inverse: var(--color-white);
+  --color-text-danger: var(--color-red-500);
+
+  --color-surface-default: var(--color-white);
+  --color-surface-page: var(--color-blue-100);
+  --color-surface-neutral: var(--color-gray-100);
+  --color-surface-inverse: var(--color-gray-900);
+  --color-surface-highlight: var(--color-yellow-400);
+  --color-surface-highlight-subtle: rgb(250 204 21 / 20%); /* callouts (Paper) */
+
+  --color-border-subtle: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-500);
+  --color-border-rule: var(--color-gray-450);
+  --color-border-tag: var(--color-gray-900);
+  --color-border-danger: var(--color-red-500);
+
+  --color-accent-brand: var(--color-pink-400);
+  --color-accent-live: var(--color-red-500);
+
+  --color-overlay-hover: rgb(17 24 39 / 10%);
+  --color-overlay-pressed: rgb(17 24 39 / 20%);
+  --color-overlay-danger-hover: rgb(217 47 77 / 8%); /* Danger button (Paper, approved 2026-12-08) */
+  --color-overlay-danger-pressed: rgb(217 47 77 / 16%);
+  --color-overlay-scrim: rgb(17 24 39 / 35%); /* behind dialogs (proposed) */
+
+  --color-focus-ring: var(--color-gray-900);
+
+  /* ---------- Typography: base tokens (3.1) ---------- */
+  --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
+  --font-text: 'Spline Sans', 'Spline Fallback', Arial, sans-serif;
+  --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  --font-numeric: tabular-nums;
+
+  --font-size-2xs: 12px;
+  --font-size-xs: 14px;
+  --font-size-s: 16px;
+  --font-size-m: 20px;
+  --font-size-l: 24px;
+  --font-size-xl: 32px;
+  --font-size-2xl: 40px;
+  --font-size-3xl: 48px;
+  --font-size-4xl: 64px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+
+  --line-height-tight: 1;
+  --line-height-display: 1.05;
+  --line-height-heading: 1.2;
+  --line-height-text: 1.5;
+  --line-height-ui: 20px;
+  --line-height-caption: 16px;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-none: 0;
+  --tracking-caps: 0.02em; /* phones; 0.04em from tablet up */
+
+  --underline-thickness: 1px;
+  --underline-thickness-hover: 2px; /* link hover (Paper, approved 2026-12-08) */
+  --underline-offset: 3px;
+  --measure-text: 60ch;
+
+  /* ---------- Typography: text styles (3.2) ----------
+     Each style: -size, -weight, -line-height, -tracking. The .type-* classes
+     in base.css apply them. Phone sizes here; larger screens below. */
+
+  /* Titles and headings */
+  --type-title-page-size: var(--font-size-2xl);
+  --type-title-page-weight: var(--weight-strong);
+  --type-title-page-line-height: var(--line-height-display);
+  --type-title-page-tracking: var(--tracking-display);
+
+  --type-title-section-size: var(--font-size-xl);
+  --type-title-section-weight: var(--weight-strong);
+  --type-title-section-line-height: var(--line-height-display);
+  --type-title-section-tracking: var(--tracking-display);
+
+  --type-heading-l-size: var(--font-size-m);
+  --type-heading-l-weight: var(--weight-strong);
+  --type-heading-l-line-height: var(--line-height-heading);
+  --type-heading-l-tracking: var(--tracking-heading);
+
+  --type-heading-m-size: var(--font-size-m);
+  --type-heading-m-weight: var(--weight-strong);
+  --type-heading-m-line-height: var(--line-height-heading);
+  --type-heading-m-tracking: var(--tracking-heading);
+
+  --type-heading-s-size: var(--font-size-s);
+  --type-heading-s-weight: var(--weight-strong);
+  --type-heading-s-line-height: var(--line-height-heading);
+  --type-heading-s-tracking: var(--tracking-heading);
+
+  --type-title-card-size: var(--font-size-s);
+  --type-title-card-weight: var(--weight-strong);
+  --type-title-card-line-height: var(--line-height-text);
+  --type-title-card-tracking: var(--tracking-none);
+
+  /* Numbers */
+  --type-number-xl-size: var(--font-size-2xl);
+  --type-number-xl-weight: var(--weight-strong);
+  --type-number-xl-line-height: var(--line-height-heading);
+  --type-number-xl-tracking: var(--tracking-display);
+
+  --type-number-l-size: var(--font-size-xl);
+  --type-number-l-weight: var(--weight-strong);
+  --type-number-l-line-height: var(--line-height-heading);
+  --type-number-l-tracking: var(--tracking-display);
+
+  --type-number-m-size: var(--font-size-m);
+  --type-number-m-weight: var(--weight-strong);
+  --type-number-m-line-height: var(--line-height-heading);
+  --type-number-m-tracking: var(--tracking-heading);
+
+  --type-number-s-size: var(--font-size-s);
+  --type-number-s-weight: var(--weight-strong);
+  --type-number-s-line-height: var(--line-height-ui);
+  --type-number-s-tracking: var(--tracking-none);
+
+  --type-number-timer-size: var(--font-size-xs);
+  --type-number-timer-weight: var(--weight-medium);
+  --type-number-timer-line-height: var(--line-height-ui);
+  --type-number-timer-tracking: var(--tracking-none);
+
+  /* Running text */
+  --type-body-size: var(--font-size-s);
+  --type-body-weight: var(--weight-regular);
+  --type-body-line-height: var(--line-height-text);
+  --type-body-tracking: var(--tracking-none);
+
+  --type-body-medium-size: var(--font-size-s);
+  --type-body-medium-weight: var(--weight-medium);
+  --type-body-medium-line-height: var(--line-height-text);
+  --type-body-medium-tracking: var(--tracking-none);
+
+  --type-body-muted-size: var(--font-size-s);
+  --type-body-muted-weight: var(--weight-regular);
+  --type-body-muted-line-height: var(--line-height-text);
+  --type-body-muted-tracking: var(--tracking-none);
+
+  --type-small-size: var(--font-size-xs);
+  --type-small-weight: var(--weight-regular);
+  --type-small-line-height: var(--line-height-text);
+  --type-small-tracking: var(--tracking-none);
+
+  /* UI text */
+  --type-label-size: var(--font-size-xs);
+  --type-label-weight: var(--weight-regular);
+  --type-label-line-height: var(--line-height-text);
+  --type-label-tracking: var(--tracking-none);
+
+  --type-value-size: var(--font-size-xs);
+  --type-value-weight: var(--weight-medium);
+  --type-value-line-height: var(--line-height-text);
+  --type-value-tracking: var(--tracking-none);
+
+  --type-button-size: var(--font-size-xs);
+  --type-button-weight: var(--weight-medium);
+  --type-button-line-height: var(--line-height-ui);
+  --type-button-tracking: var(--tracking-none);
+
+  --type-nav-size: var(--font-size-xs);
+  --type-nav-weight: var(--weight-regular);
+  --type-nav-line-height: var(--line-height-text);
+  --type-nav-tracking: var(--tracking-none);
+
+  --type-link-weight: var(--weight-medium); /* size and line height inherit */
+
+  --type-input-size: var(--font-size-s); /* 16px stops phones zooming in */
+  --type-input-weight: var(--weight-regular);
+  --type-input-line-height: var(--line-height-text);
+  --type-input-tracking: var(--tracking-none);
+
+  --type-input-label-size: var(--font-size-xs);
+  --type-input-label-weight: var(--weight-medium);
+  --type-input-label-line-height: var(--line-height-text);
+  --type-input-label-tracking: var(--tracking-none);
+
+  --type-helper-size: var(--font-size-2xs);
+  --type-helper-weight: var(--weight-regular);
+  --type-helper-line-height: var(--line-height-caption);
+  --type-helper-tracking: var(--tracking-none);
+
+  --type-error-size: var(--font-size-2xs);
+  --type-error-weight: var(--weight-medium);
+  --type-error-line-height: var(--line-height-caption);
+  --type-error-tracking: var(--tracking-none);
+
+  --type-caption-size: var(--font-size-2xs);
+  --type-caption-weight: var(--weight-regular);
+  --type-caption-line-height: var(--line-height-caption);
+  --type-caption-tracking: var(--tracking-none);
+
+  --type-tag-size: var(--font-size-2xs);
+  --type-tag-weight: var(--weight-strong);
+  --type-tag-line-height: var(--line-height-caption);
+  --type-tag-tracking: var(--tracking-none);
+
+  --type-badge-size: var(--font-size-2xs);
+  --type-badge-weight: var(--weight-strong);
+  --type-badge-line-height: var(--line-height-tight);
+  --type-badge-tracking: var(--tracking-caps);
+
+  --type-overline-size: var(--font-size-2xs);
+  --type-overline-weight: var(--weight-strong);
+  --type-overline-line-height: var(--line-height-caption);
+  --type-overline-tracking: var(--tracking-caps);
+
+  --type-tab-bar-size: var(--font-size-2xs);
+  --type-tab-bar-weight: var(--weight-medium);
+  --type-tab-bar-line-height: var(--line-height-caption);
+  --type-tab-bar-tracking: var(--tracking-none);
+
+  --type-toast-size: var(--font-size-xs);
+  --type-toast-weight: var(--weight-medium);
+  --type-toast-line-height: var(--line-height-text);
+  --type-toast-tracking: var(--tracking-none);
+
+  /* ---------- Space (4) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---------- Layout (4) ---------- */
+  --layout-content-max: 1280px;
+  --layout-page-padding-x: 16px;
+  --layout-page-padding-top: 24px;
+  --layout-stack-gap: var(--space-5);
+  --layout-column-gap: var(--space-6);
+  --layout-side-column: 348px;
+  --layout-card-gap: var(--space-4);
+
+  /* ---------- Sizes (4) ---------- */
+  --size-button-height: 56px;
+  --size-button-compact-height: 44px;
+  --size-timer-button-height: 36px;
+  --size-field-height: 44px; /* fields are 44px pills (Paper, 2026-12-07) */
+  --size-checkbox: 20px;
+  --size-touch-target: 44px;
+  --size-avatar-s: 32px;
+  --size-avatar-m: 56px;
+  --size-icon: 24px;
+  --size-icon-stroke: 1.5px;
+  --size-dialog-width: 520px;
+  --size-focus-ring: 3px;
+  --offset-focus-ring: 3px;
+  --size-border: 1px;
+
+  /* ---------- Radius (4) ---------- */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --radius-checkbox: 4px;
+  --radius-callout: 16px;
+
+  /* ---------- Shadows (4) ---------- */
+  --shadow-card: 0 8px 24px rgb(20 20 20 / 8%);
+  --shadow-header: 0 8px 8px rgb(0 0 0 / 15%);
+  --shadow-float: 0 16px 48px rgb(20 20 20 / 16%);
+
+  /* ---------- Motion (5) ---------- */
+  --duration-micro: 100ms;
+  --duration-fast: 150ms;
+  --duration-dialog: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- Layers (5) ---------- */
+  --z-content: 1;
+  --z-header: 10;
+  --z-menu: 20;
+  --z-dialog: 30;
+  --z-toast: 40;
+
+  /* ---------- Component tokens (6) ---------- */
+  /* Button (6.1) */
+  --button-primary-bg: var(--color-accent-brand);
+  --button-secondary-bg: var(--color-surface-neutral);
+  --button-outlined-border: var(--color-border-strong);
+  --button-danger-border: var(--color-border-danger);
+  --button-danger-text: var(--color-text-danger);
+  --button-disabled-bg: var(--color-surface-neutral);
+  --button-disabled-text: var(--color-text-secondary);
+  --button-padding-x: var(--space-6);
+  --button-compact-padding-x: var(--space-5);
+
+  /* Field (6.15) */
+  --field-bg: var(--color-surface-default);
+  --field-border: var(--color-border-strong);
+  --field-border-hover: var(--color-border-tag); /* proposed */
+  --field-border-error: var(--color-border-danger);
+  --field-disabled-bg: var(--color-surface-neutral);
+  --field-disabled-text: var(--color-text-secondary);
+  --field-placeholder: var(--color-text-secondary); /* subtle gray fails AA for placeholders */
+  --field-padding-x: var(--space-3);
+
+  /* Checkbox (6.15) */
+  --checkbox-border: var(--color-border-strong);
+  --checkbox-checked-bg: var(--color-text-primary);
+  --checkbox-tick: var(--color-text-inverse);
+
+  /* Callout (6.14) */
+  --callout-bg: var(--color-surface-highlight-subtle);
+
+  /* Dialog and auth card (6.14) */
+  --dialog-bg: var(--color-surface-default);
+  --dialog-padding: var(--space-6);
+  --dialog-gap: var(--space-5);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --tracking-caps: 0.04em;
+    --layout-page-padding-x: 32px;
+
+    --type-title-page-size: var(--font-size-3xl);
+    --type-title-section-size: var(--font-size-2xl);
+    --type-heading-l-size: var(--font-size-l);
+    --type-number-xl-size: var(--font-size-3xl);
+    --type-number-l-size: var(--font-size-2xl);
+    --type-number-m-size: var(--font-size-l);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+  :root {
+    --layout-page-padding-x: 80px;
+
+    --type-title-page-size: var(--font-size-4xl);
+    --type-number-xl-size: var(--font-size-4xl);
+  }
+}
