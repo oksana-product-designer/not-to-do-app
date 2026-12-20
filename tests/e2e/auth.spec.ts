@@ -86,7 +86,9 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await fillLogIn(page, email, password)
   await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
   await page.getByRole('button', { name: 'Log out' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
+  // Wait for log out to finish before opening a signed-out page.
   // A3: ask for a reset link, set a new password, log in with it.
   await page.goto('/forgot')
   await page.getByLabel('Email Address', { exact: true }).fill(email)
@@ -98,6 +100,7 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await page.getByRole('button', { name: 'Save password' }).click()
   await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
   await page.getByRole('button', { name: 'Log out' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
   // A3: the link works once.
   await page.goto(resetLink)
