@@ -13,7 +13,7 @@ export const messages = {
   wrongCredentials: 'That email and password don’t match. Check both and try again.',
   emailNotConfirmed: 'Verify your email first. The link is in the email we sent when you signed up.',
   // PRD A1: the same words whether or not that account is verified.
-  emailTaken: 'This email already has an account. Log in, or reset the password if it slipped your mind.',
+  emailTaken: 'This email already has an account. Sign in, or reset the password if it slipped your mind.',
   rateLimited: 'Too many emails in a short time. Wait a few minutes and try again.',
   network: 'Couldn’t reach the server. Check your connection and try again.',
   other: 'Something went wrong on our side. Try again in a moment.',

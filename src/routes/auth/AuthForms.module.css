@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: var(--space-2);
 }
 
@@ -23,6 +23,10 @@
   align-items: flex-start;
 }
 
+.centered {
+  text-align: center;
+}
+
 .actions {
   display: flex;
   flex-direction: column;
@@ -33,4 +37,10 @@
    but takes no space (and no gap) while it is empty. */
 .alertRegion:empty {
   display: contents;
+}
+
+/* Terms of Service and Privacy Policy: underlined as in Paper, not links yet. */
+.underlined {
+  text-decoration: underline var(--size-border);
+  text-underline-offset: 3px;
 }

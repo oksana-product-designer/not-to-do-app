@@ -46,27 +46,52 @@ export function SignUpPage() {
 
   return (
     <AuthLayout
-      title="Sign up"
+      title="Welcome"
+      subtitle="Ready to start your procrastination journey?"
       footer={
         <>
-          Already have an account? <TextLink to="/login">Log in</TextLink>
+          Already have an account? <TextLink to="/login">Sign in</TextLink>
         </>
       }
     >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <TextField label="Name" name="name" icon="user" autoComplete="name" maxLength={60} error={errors.name} />
-        <TextField label="Email" name="email" type="email" icon="mail" autoComplete="email" error={errors.email} />
+        <TextField
+          label="Full Name"
+          name="name"
+          autoComplete="name"
+          placeholder="What is your name, procrastinator?"
+          maxLength={60}
+          error={errors.name}
+        />
+        <TextField
+          label="Email Address"
+          name="email"
+          type="email"
+          icon="mail"
+          autoComplete="email"
+          placeholder="What is your email?"
+          error={errors.email}
+        />
         <TextField
           label="Password"
           name="password"
           type="password"
           icon="lock"
           autoComplete="new-password"
-          helper="At least 8 characters"
+          placeholder="Type here your pass"
           error={errors.password}
         />
-        {/* Oks, 2026-12-20: keep the box; Terms and Privacy policy have no pages yet, so plain text. */}
-        <Checkbox name="terms" label="I agree to the Terms and Privacy policy" error={errors.terms} />
+        {/* Oks, 2026-12-20: keep the box. Terms and Privacy Policy are underlined as in Paper but are not links until those pages exist. */}
+        <Checkbox
+          name="terms"
+          label={
+            <>
+              I agree to the <span className={styles.underlined}>Terms of Service</span> and{' '}
+              <span className={styles.underlined}>Privacy Policy</span>
+            </>
+          }
+          error={errors.terms}
+        />
         <FormError message={formError} />
         <Button type="submit" fullWidth disabled={busy} aria-busy={busy || undefined}>
           Sign up

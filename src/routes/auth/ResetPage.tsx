@@ -24,7 +24,7 @@ export function ResetPage() {
 
   if (auth.status === 'signedOut') {
     return (
-      <AuthLayout title="This link has expired">
+      <AuthLayout title="This Link Has Expired">
         <p className={`${styles.text} type-body`}>Reset links work once, for 1 hour. Ask for a new one and use it soon.</p>
         <ButtonLink to="/forgot" fullWidth>
           Send a new link
@@ -53,7 +53,7 @@ export function ResetPage() {
   }
 
   return (
-    <AuthLayout title="Set a new password">
+    <AuthLayout title="Set a New Password">
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <TextField
           label="New password"

@@ -35,10 +35,13 @@ Log of decisions for the Not To Do web app, newest first. Each entry: date, deci
 
 ## 2026-12-20: Auth flow (A1 Sign up, A2 Log in and out, A3 Reset password)
 
-- Sign up keeps the Terms checkbox (Oks, 2026-12-20). "Terms" and "Privacy policy" are plain text until those pages exist; the box is required.
+- Sign up keeps the Terms checkbox (Oks, 2026-12-20). "Terms of Service" and "Privacy Policy" are underlined as in Paper but are not links until those pages exist; the box is required.
 - No "Remember me" on log in: PRD A2 says sessions always last until logout. Proposed, pending Oks's OK.
 - Turnstile is left for the Resend step before launch. Until then the test mailer only reaches Supabase team members, so bots can't use up the email quota. Proposed, pending Oks's OK.
-- Check your inbox, Email verified, Forgot password, Set a new password and the expired-link screens are built from the auth card and marked proposed: Paper was unreadable this week (weekly MCP limit).
+- Sign up, Sign in, Forgot Password and the reset Check Your Email screen follow the Paper auth artboards Oks pasted (2026-12-20): 410px card (`--size-auth-card-width`, new), title plus subtitle, Paper's labels, placeholders and copy. Exclamation marks dropped and apostrophes curled, per the copy rules.
+- The screens say "Sign in", Paper's word (Oks chose it 2026-12-20). PRD A2, the IA and design.md updated; the URL stays `/login`, and the landing page's "Log in" button is the landing repo's to rename. "Log out" stays.
+- Not in Paper, built from the same card and marked proposed: verification Check Your Email, Email Verified, Set a New Password, This Link Has Expired.
+- Field padding and icon color stay as the merged TextField (12px sides, secondary icons); the artboards show 16px and muted icons. Merged code is the source until Oks says otherwise.
 - Email links use Supabase's default (implicit) flow, so a verification link opened on another device or browser still works.
 - Signing up with an email that is already verified shows "This email already has an account". An unverified existing email gets a new verification link instead, which Supabase decides; the screen reads the same as a new sign up.
 - Log out sits on the placeholder home page until the header's avatar menu exists.

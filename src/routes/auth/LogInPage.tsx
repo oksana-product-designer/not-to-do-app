@@ -8,7 +8,7 @@ import { fieldErrors, logInSchema, type FieldErrors, type LogInValues } from '..
 import styles from './AuthForms.module.css'
 import { FormError } from './FormError.tsx'
 
-// PRD A2 Log in. On success the session changes and the route guard sends
+// PRD A2 Sign in (Paper's word, chosen by Oks 2026-12-20; the URL stays /login). On success the session changes and the route guard sends
 // the person on (to the page they first asked for, or the dashboard).
 // "Remember me" from the design is left out: sessions always last until
 // logout (PRD A2).
@@ -56,21 +56,31 @@ export function LogInPage() {
 
   return (
     <AuthLayout
-      title="Log in"
+      title="Welcome Back"
+      subtitle="Ready to continue your procrastination journey?"
       footer={
         <>
-          No account yet? <TextLink to="/signup">Sign up</TextLink>
+          Don’t have an account? <TextLink to="/signup">Sign up</TextLink>
         </>
       }
     >
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <TextField label="Email" name="email" type="email" icon="mail" autoComplete="email" error={errors.email} />
+        <TextField
+          label="Email Address"
+          name="email"
+          type="email"
+          icon="mail"
+          autoComplete="email"
+          placeholder="What is your email?"
+          error={errors.email}
+        />
         <TextField
           label="Password"
           name="password"
           type="password"
           icon="lock"
           autoComplete="current-password"
+          placeholder="Type here your pass"
           error={errors.password}
         />
         <div className={`${styles.between} type-small`}>
@@ -84,7 +94,7 @@ export function LogInPage() {
         )}
         <div className={styles.actions}>
           <Button type="submit" fullWidth disabled={busy} aria-busy={busy || undefined}>
-            Log in
+            Sign in
           </Button>
           {unverifiedEmail && (
             <Button variant="secondary" fullWidth disabled={busy} onClick={handleResend}>

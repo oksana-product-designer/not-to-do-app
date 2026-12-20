@@ -16,7 +16,7 @@
   flex-direction: column;
   gap: var(--dialog-gap);
   width: 100%;
-  max-width: var(--size-dialog-width);
+  max-width: var(--size-auth-card-width);
   padding: var(--space-5);
   border-radius: var(--radius-card);
   background: var(--dialog-bg);
@@ -27,7 +27,7 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   padding-bottom: var(--space-4);
   border-bottom: var(--size-border) solid var(--color-border-rule);
 }

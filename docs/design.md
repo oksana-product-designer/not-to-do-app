@@ -151,7 +151,7 @@ Titles and headings
 | Style | Family, weight | Size | Line height | Tracking | Color | Used for |
 |---|---|---|---|---|---|---|
 | `title-page` | D 600 | 4xl / 3xl / 2xl (64/48/40) | display | display | primary | one per page: "Today’s Not-to-do’s", "Projects", "Settings" (designed) |
-| `title-section` | D 600 | 2xl / 2xl / xl (40/40/32) | display | display | primary | auth cards ("Log in"), dialog titles, full-page empty and error states, Not found |
+| `title-section` | D 600 | 2xl / 2xl / xl (40/40/32) | display | display | primary | auth cards ("Welcome Back"), dialog titles, full-page empty and error states, Not found |
 | `heading-l` | T 600 | l / l / m (24/24/20) | heading | heading | primary | small dialog titles (confirm), Settings section headings |
 | `heading-m` | T 600 | m (20) | heading | heading | primary | board column headers, Archive tab section headings |
 | `heading-s` | T 600 | s (16) | heading | heading | primary | card group titles: "Your Activity" (designed) |
@@ -250,7 +250,8 @@ Sizes:
 | `--size-avatar-m` | 56px | greeting avatar |
 | `--size-icon` | 24px, stroke 1.5px | button icons |
 | `--size-icon-s` | 8x12px | play triangle in the timer button |
-| `--size-dialog-width` | 520px | dialogs and auth cards (designed) |
+| `--size-dialog-width` | 520px | dialogs (designed) |
+| `--size-auth-card-width` | 410px | auth cards: sign up, sign in, password reset (Paper auth artboards, 2026-12-20) |
 | `--size-focus-ring` | 3px, offset 3px | as landing |
 
 Radius: `--radius-card` 24px (cards, dialogs), `--radius-pill` 999px (buttons, fields, header, tags, badges, avatars), `--radius-checkbox` 4px (checkbox), `--radius-callout` 16px (callouts and info notes inside cards, from Paper).
@@ -352,7 +353,7 @@ Format: purpose, anatomy, variants and states, tokens, accessibility. Every inte
 - Header: title in `title-section` with a 1px `--color-border-rule` line under it (16px below the text); close icon button (24px icon, 44px hit area) top right, `--color-text-primary`.
 - Add not-to-do: fields stacked 16px apart (Project, Title, When, Instead, Duration), then actions right aligned, 16px apart: Cancel (Secondary), Add New Not-to-do (Primary with plus icon).
 - Details: project tag, a `--color-surface-highlight` callout (`--radius-callout`, 24px padding) with `heading-s`, `small` and the timer button, then fields in two columns (`label` over `value`), then actions: Close (Secondary) left; Delete (Danger) and Edit (Outlined) right.
-- The same shell holds confirm dialogs (6.19) and the auth cards (sign up, log in, password reset), which sit centred on the background photo without a scrim.
+- The same shell holds confirm dialogs (6.19) and the auth cards (sign up, sign in, password reset), which sit centred on the background photo without a scrim. Auth cards are `--size-auth-card-width` (410px) wide, with a title and a one-line subtitle 8px apart above the rule (Paper, 2026-12-20).
 - Dialog pattern: `role="dialog"`, `aria-modal`, focus trap, Escape closes, focus returns to what opened it.
 
 ### 6.15 Form fields (proposed)

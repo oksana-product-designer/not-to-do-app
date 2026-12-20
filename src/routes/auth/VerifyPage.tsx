@@ -21,12 +21,12 @@ export function VerifyPage() {
 
   if (linkError && auth.status !== 'signedIn') {
     return (
-      <AuthLayout title="This link has expired">
+      <AuthLayout title="This Link Has Expired">
         <p className={`${styles.text} type-body`}>
-          Verification links work once, for 1 hour. Log in with your email and password and we’ll offer a fresh one.
+          Verification links work once, for 1 hour. Sign in with your email and password and we’ll offer a fresh one.
         </p>
         <ButtonLink to="/login" fullWidth>
-          Log in
+          Sign in
         </ButtonLink>
       </AuthLayout>
     )
@@ -34,7 +34,7 @@ export function VerifyPage() {
 
   if (auth.status === 'signedIn') {
     return (
-      <AuthLayout title="Email verified">
+      <AuthLayout title="Email Verified">
         <p className={`${styles.text} type-body`}>Your account is ready. The avoiding can begin.</p>
         <ButtonLink to="/" fullWidth>
           Go to dashboard
@@ -63,7 +63,8 @@ function CheckInbox({ email }: { email: string | undefined }) {
 
   return (
     <AuthLayout
-      title="Check your inbox"
+      title="Check Your Email"
+      subtitle="Your verification link is on its way"
       footer={
         <>
           Wrong email? <TextLink to="/signup">Sign up again</TextLink>

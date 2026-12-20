@@ -36,29 +36,52 @@ export function ForgotPage() {
 
   const footer = (
     <>
-      Remembered it? <TextLink to="/login">Log in</TextLink>
+      Remember your password? <TextLink to="/login">Sign in</TextLink>
     </>
   )
 
   if (sentTo) {
     return (
-      <AuthLayout title="Check your inbox" footer={footer}>
+      <AuthLayout title="Check Your Email" subtitle="Password reset instructions have been sent to your email" footer={footer}>
         <Callout role="status">
-          If <strong>{sentTo}</strong> has an account, a reset link is on its way. It works once, for 1 hour.
+          We’ve sent password reset instructions to
+          <br />
+          <strong>{sentTo}</strong>
+          <br />
+          Click the link in the email to reset your password. It works once, for 1 hour.
         </Callout>
+        <div className={styles.actions}>
+          <p className={`${styles.centered} type-label`}>Didn’t receive the email?</p>
+          <Button variant="secondary" fullWidth onClick={() => setSentTo(null)}>
+            Try again
+          </Button>
+        </div>
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout title="Forgot password" subtitle="Enter your email and we’ll send a link to set a new password." footer={footer}>
+    <AuthLayout title="Forgot Password?" subtitle="No worries. We’ll send you reset instructions." footer={footer}>
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <TextField label="Email" name="email" type="email" icon="mail" autoComplete="email" error={error} />
+        <TextField
+          label="Email Address"
+          name="email"
+          type="email"
+          icon="mail"
+          autoComplete="email"
+          placeholder="What is your email?"
+          error={error}
+        />
         <FormError message={formError} />
         <Button type="submit" fullWidth disabled={busy} aria-busy={busy || undefined}>
-          Send reset link
+          Send Reset Instructions
         </Button>
       </form>
+      {/* Paper puts the tip below the footer line; AuthLayout draws the footer last, so it sits above it here. */}
+      <Callout>
+        Tip: While you wait for the email, you could be avoiding other important tasks.{' '}
+        <span aria-hidden="true">😄</span>
+      </Callout>
     </AuthLayout>
   )
 }

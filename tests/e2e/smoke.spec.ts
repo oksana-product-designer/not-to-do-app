@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('the app loads in a real browser and sends visitors to log in', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle('Not To Do')
-  await expect(page.getByRole('heading', { level: 1, name: 'Log in' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
   await expect(page).toHaveURL(/\/login$/)
 })
 

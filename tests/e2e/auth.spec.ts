@@ -33,9 +33,9 @@ async function linkFromEmail(to: string, subject: RegExp): Promise<string> {
 }
 
 async function fillLogIn(page: Page, email: string, password: string) {
-  await page.getByLabel('Email', { exact: true }).fill(email)
+  await page.getByLabel('Email Address', { exact: true }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('button', { name: 'Log in' }).click()
+  await page.getByRole('button', { name: 'Sign in' }).click()
 }
 
 test('sign up, verify, log out, log in and reset the password', async ({ page }) => {
@@ -45,12 +45,12 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
 
   // A1: sign up, then "check your inbox".
   await page.goto('/signup')
-  await page.getByLabel('Name', { exact: true }).fill('Test Avoider')
-  await page.getByLabel('Email', { exact: true }).fill(email)
+  await page.getByLabel('Full Name', { exact: true }).fill('Test Avoider')
+  await page.getByLabel('Email Address', { exact: true }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Sign up' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Check your inbox' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Check Your Email' })).toBeVisible()
   await expect(page.getByText(email)).toBeVisible()
 
   // A1: the app stays closed until the email is verified.
@@ -60,7 +60,7 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
 
   // A1: the link verifies and signs in.
   await page.goto(await linkFromEmail(email, /confirm/i))
-  await expect(page.getByRole('heading', { level: 1, name: 'Email verified' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Email Verified' })).toBeVisible()
   await page.getByRole('link', { name: 'Go to dashboard' }).click()
   await expect(page.getByText('Signed in as Test Avoider.')).toBeVisible()
 
@@ -69,11 +69,11 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await page.reload()
   await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
   await page.getByRole('button', { name: 'Log out' }).click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Log in' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
   await page.goto('/signup')
-  await page.getByLabel('Name', { exact: true }).fill('Someone')
-  await page.getByLabel('Email', { exact: true }).fill(email)
+  await page.getByLabel('Full Name', { exact: true }).fill('Someone')
+  await page.getByLabel('Email Address', { exact: true }).fill(email)
   await page.getByLabel('Password', { exact: true }).fill('another password')
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: 'Sign up' }).click()
@@ -89,9 +89,9 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
 
   // A3: ask for a reset link, set a new password, log in with it.
   await page.goto('/forgot')
-  await page.getByLabel('Email', { exact: true }).fill(email)
-  await page.getByRole('button', { name: 'Send reset link' }).click()
-  await expect(page.getByRole('status')).toContainText('a reset link is on its way')
+  await page.getByLabel('Email Address', { exact: true }).fill(email)
+  await page.getByRole('button', { name: 'Send Reset Instructions' }).click()
+  await expect(page.getByRole('status')).toContainText('sent password reset instructions')
   const resetLink = await linkFromEmail(email, /reset/i)
   await page.goto(resetLink)
   await page.getByLabel('New password', { exact: true }).fill('second password')
@@ -101,7 +101,7 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
 
   // A3: the link works once.
   await page.goto(resetLink)
-  await expect(page.getByRole('heading', { level: 1, name: 'This link has expired' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'This Link Has Expired' })).toBeVisible()
 
   await page.goto('/login')
   await fillLogIn(page, email, 'second password')

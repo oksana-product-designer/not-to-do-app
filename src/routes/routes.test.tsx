@@ -48,7 +48,7 @@ beforeEach(() => {
 describe('routes', () => {
   it('sends signed-out people from the app to log in', async () => {
     const router = renderAt('/')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Welcome Back' })).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/login')
   })
 
@@ -87,12 +87,12 @@ describe('sign up (PRD A1)', () => {
   it('goes to "check your inbox" with the email after signing up', async () => {
     fake.auth.signUp.mockResolvedValue({ data: { user: { identities: [{}] } }, error: null })
     const router = renderAt('/signup')
-    fireEvent.change(await screen.findByLabelText('Name'), { target: { value: 'Oks' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'oks@example.com' } })
+    fireEvent.change(await screen.findByLabelText('Full Name'), { target: { value: 'Oks' } })
+    fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '12345678' } })
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: 'Sign up' }))
-    expect(await screen.findByRole('heading', { level: 1, name: 'Check your inbox' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Check Your Email' })).toBeInTheDocument()
     expect(screen.getByText('oks@example.com')).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/verify')
   })
@@ -100,8 +100,8 @@ describe('sign up (PRD A1)', () => {
   it('says the email already has an account', async () => {
     fake.auth.signUp.mockResolvedValue({ data: { user: { identities: [] } }, error: null })
     renderAt('/signup')
-    fireEvent.change(await screen.findByLabelText('Name'), { target: { value: 'Oks' } })
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'oks@example.com' } })
+    fireEvent.change(await screen.findByLabelText('Full Name'), { target: { value: 'Oks' } })
+    fireEvent.change(screen.getByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '12345678' } })
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: 'Sign up' }))
@@ -111,7 +111,7 @@ describe('sign up (PRD A1)', () => {
   it('shows "Email verified" once the link has signed the person in', async () => {
     fake.state.session = session
     renderAt('/verify')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Email verified' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Email Verified' })).toBeInTheDocument()
   })
 })
 
@@ -119,9 +119,9 @@ describe('log in (PRD A2)', () => {
   it('shows one generic error for wrong credentials', async () => {
     fake.auth.signInWithPassword.mockResolvedValue({ error: { name: 'AuthApiError', code: 'invalid_credentials', status: 400 } })
     renderAt('/login')
-    fireEvent.change(await screen.findByLabelText('Email'), { target: { value: 'oks@example.com' } })
+    fireEvent.change(await screen.findByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('That email and password don’t match.')
   })
 
@@ -131,9 +131,9 @@ describe('log in (PRD A2)', () => {
       return { error: null }
     })
     const router = renderAt('/')
-    fireEvent.change(await screen.findByLabelText('Email'), { target: { value: 'oks@example.com' } })
+    fireEvent.change(await screen.findByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '12345678' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     await screen.findByRole('heading', { level: 1, name: 'Not To Do' })
     expect(router.state.location.pathname).toBe('/')
   })
@@ -142,9 +142,9 @@ describe('log in (PRD A2)', () => {
     fake.auth.signInWithPassword.mockResolvedValue({ error: { name: 'AuthApiError', code: 'email_not_confirmed', status: 400 } })
     fake.auth.resend.mockResolvedValue({ error: null })
     renderAt('/login')
-    fireEvent.change(await screen.findByLabelText('Email'), { target: { value: 'oks@example.com' } })
+    fireEvent.change(await screen.findByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '12345678' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Log in' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Send the link again' }))
     await waitFor(() => expect(fake.auth.resend).toHaveBeenCalled())
     expect(await screen.findByRole('status')).toHaveTextContent('Sent.')
@@ -155,14 +155,14 @@ describe('reset password (PRD A3)', () => {
   it('gives the same answer whether or not the email has an account', async () => {
     fake.auth.resetPasswordForEmail.mockResolvedValue({ error: null })
     renderAt('/forgot')
-    fireEvent.change(await screen.findByLabelText('Email'), { target: { value: 'who@example.com' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }))
-    expect(await screen.findByRole('status')).toHaveTextContent('If who@example.com has an account, a reset link is on its way.')
+    fireEvent.change(await screen.findByLabelText('Email Address'), { target: { value: 'who@example.com' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send Reset Instructions' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('We’ve sent password reset instructions to')
   })
 
   it('shows "expired" when the reset link no longer works', async () => {
     renderAt('/reset')
-    expect(await screen.findByRole('heading', { level: 1, name: 'This link has expired' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'This Link Has Expired' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Send a new link' })).toHaveAttribute('href', '/forgot')
   })
 
@@ -173,7 +173,7 @@ describe('reset password (PRD A3)', () => {
     })
     fake.auth.signOut.mockResolvedValue({ error: null })
     const router = renderAt('/login')
-    await screen.findByRole('heading', { level: 1, name: 'Log in' })
+    await screen.findByRole('heading', { level: 1, name: 'Welcome Back' })
     fake.emit('PASSWORD_RECOVERY', session)
     fireEvent.change(await screen.findByLabelText('New password'), { target: { value: 'a new password' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save password' }))
