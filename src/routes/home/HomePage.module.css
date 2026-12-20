@@ -6,3 +6,9 @@
   text-align: center;
   padding: 24px;
 }
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}

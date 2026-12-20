@@ -32,3 +32,14 @@ Log of decisions for the Not To Do web app, newest first. Each entry: date, deci
 - Docs copied into `docs/` from the project files (PRD, design, architecture, IA). The project files stay the drafting copy until Oks says otherwise.
 - `vercel.json` sends every URL to `index.html`, so deep links and refreshes open the app instead of a Vercel 404 (architecture.md section 10).
 - Not set up yet, on purpose: Supabase, tokens.css, dnd-kit. Each has its own setup step.
+
+## 2026-12-20: Auth flow (A1 Sign up, A2 Log in and out, A3 Reset password)
+
+- Sign up keeps the Terms checkbox (Oks, 2026-12-20). "Terms" and "Privacy policy" are plain text until those pages exist; the box is required.
+- No "Remember me" on log in: PRD A2 says sessions always last until logout. Proposed, pending Oks's OK.
+- Turnstile is left for the Resend step before launch. Until then the test mailer only reaches Supabase team members, so bots can't use up the email quota. Proposed, pending Oks's OK.
+- Check your inbox, Email verified, Forgot password, Set a new password and the expired-link screens are built from the auth card and marked proposed: Paper was unreadable this week (weekly MCP limit).
+- Email links use Supabase's default (implicit) flow, so a verification link opened on another device or browser still works.
+- Signing up with an email that is already verified shows "This email already has an account". An unverified existing email gets a new verification link instead, which Supabase decides; the screen reads the same as a new sign up.
+- Log out sits on the placeholder home page until the header's avatar menu exists.
+- Browser tests run the app against the local Supabase and read emails from its local inbox (Mailpit).
