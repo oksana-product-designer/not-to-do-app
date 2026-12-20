@@ -10,13 +10,17 @@ const root = createRoot(rootElement)
 // The app can't start without its Supabase settings (src/lib/supabase.ts).
 // Check first and say so on screen, instead of leaving a blank page when a
 // build is missing them (for example a Vercel environment without the keys).
-if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) {
+const missing = [
+  !import.meta.env.VITE_SUPABASE_URL && 'VITE_SUPABASE_URL',
+  !import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY && 'VITE_SUPABASE_PUBLISHABLE_KEY',
+].filter(Boolean)
+if (missing.length > 0) {
   root.render(
     <StrictMode>
       <main style={{ display: 'grid', placeContent: 'center', minHeight: '100vh', padding: 'var(--space-5)', textAlign: 'center' }}>
         <h1 className="type-title-section">The app is missing its settings</h1>
         <p className="type-body-muted">
-          This build has no VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. Add both to the hosting environment and build again.
+          This build is missing {missing.join(' and ')}. Add it to the hosting environment and build again.
         </p>
       </main>
     </StrictMode>,
