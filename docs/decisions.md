@@ -41,8 +41,8 @@ Log of decisions for the Not To Do web app, newest first. Each entry: date, deci
 - Sign up, Sign in, Forgot Password and the reset Check Your Email screen follow the Paper auth artboards Oks pasted (2026-12-20): 410px card (`--size-auth-card-width`, new), title plus subtitle, Paper's labels, placeholders and copy. Exclamation marks dropped and apostrophes curled, per the copy rules.
 - The screens say "Sign in", Paper's word (Oks chose it 2026-12-20). PRD A2, the IA and design.md updated; the URL stays `/login`, and the landing page's "Log in" button is the landing repo's to rename. "Log out" stays.
 - Not in Paper, built from the same card and marked proposed: verification Check Your Email, Email Verified, Set a New Password, This Link Has Expired.
-- Field padding and icon color stay as the merged TextField (12px sides, secondary icons); the artboards show 16px and muted icons. Merged code is the source until Oks says otherwise.
 - Email links use Supabase's default (implicit) flow, so a verification link opened on another device or browser still works.
 - Signing up with an email that is already verified shows "This email already has an account". An unverified existing email gets a new verification link instead, which Supabase decides; the screen reads the same as a new sign up.
 - Log out sits on the placeholder home page until the header's avatar menu exists.
 - Browser tests run the app against the local Supabase and read emails from its local inbox (Mailpit).
+- Text field: 16px sides and muted-gray icons, placeholder and password eye, as in the Paper auth artboards (Oks, 2026-12-20). Muted gray is #6B7280, 4.83:1 on white, so placeholders still pass AA.

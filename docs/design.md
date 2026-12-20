@@ -357,7 +357,7 @@ Format: purpose, anatomy, variants and states, tokens, accessibility. Every inte
 - Dialog pattern: `role="dialog"`, `aria-modal`, focus trap, Escape closes, focus returns to what opened it.
 
 ### 6.15 Form fields (proposed)
-- Text input, select, date and time, duration. 44px tall, `--radius-pill`, 1px `--color-border-strong`, 12px sides, text in `input`. Label above in `input-label`, 8px gap; `helper` and `error` text under.
+- Text input, select, date and time, duration. 44px tall, `--radius-pill`, 1px `--color-border-strong`, 16px sides, text in `input`, placeholder and icons (including the password eye) in `--color-text-muted` (Paper auth artboards, 2026-12-20). Label above in `input-label`, 8px gap; `helper` and `error` text under.
 - Focus: focus ring token. Error: red-500 border and message, text never relies on color alone.
 - Checkbox: 20px box, `--radius-checkbox` 4px, 1px `--color-border-strong` outline on white. Checked: `--color-text-primary` fill with a white tick. Label in `small`, 8px to the right; the whole row is the hit area (44px tall). Real `<input type="checkbox">`.
 - Instead picker: searchable list of the 30 presets with emoji, plus "Create {name}" as the last row.
