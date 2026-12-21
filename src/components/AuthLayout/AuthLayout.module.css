@@ -1,5 +1,5 @@
-/* Placeholder background: the landing page's sky-and-hills still, until the
-   app's own background photo exists. --color-surface-page shows while it loads. */
+/* Auth background: sky and hills still from Oks (2026-12-21), 2400x1600.
+   --color-surface-page shows while it loads. */
 .page {
   --auth-background: url('/images/auth-background.jpg');
 
