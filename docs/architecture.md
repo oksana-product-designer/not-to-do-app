@@ -266,7 +266,10 @@ Decided:
 - Backend: Supabase, EU region (this doc, 2026-12-06).
 - Hosting: Vercel Hobby. Confirmed by Oks 2026-12-06. Kept by Oks 2026-12-07 after the DPA check: Vercel Hobby has no DPA, accepted for a portfolio project. The privacy policy lists Vercel without one. Revisit if the app grows or moves to Pro, or switch to Cloudflare Pages (free, DPA in its terms).
 - Language: TypeScript, though the landing page skips it. Confirmed by Oks 2026-12-06.
-- Sending domain (R2): a free is-a.dev subdomain (for example `notodo.is-a.dev`) for Resend and the app's address. Requested through a pull request on is-a.dev's GitHub repo; approval takes a few days, so request it early, before the auth work. Buy a domain if the app grows. Confirmed by Oks 2026-12-06. Not chosen: Gmail SMTP (personal sender, tied to Oks's Google account).
+- Sending domain (R2): a free is-a.dev subdomain. Confirmed by Oks 2026-12-06. Not chosen: Gmail SMTP (personal sender, tied to Oks's Google account).
+  - Split by Oks 2026-12-20, after reading is-a.dev's terms (31 Aug 2026), which bar root subdomains behind a login page: the landing page (no login) and Resend use the root, for example `notodo.is-a.dev`; the app uses a nested name, for example `app.notodo.is-a.dev`. Resend's DKIM and SPF records and Vercel's `_vercel` check are nested files in the same is-a.dev repo.
+  - Oks writes the is-a.dev pull requests by hand: their rules close requests written by AI. The landing page must be live on Vercel first, since reviewers want a working site.
+  - Volunteers review requests, so approval can take days and can be refused. Fallback: buy a domain (about $10 to $15 a year).
 - Cross-device timer: refetch when the tab regains focus; Realtime only if that feels slow. Confirmed by Oks 2026-12-06.
 - Error monitoring: none at launch; Vercel and Supabase logs cover the first weeks. Add Sentry's free plan once real users arrive (task q10 in the tracker). Confirmed by Oks 2026-12-06.
 - Backups: the encrypted weekly dump in section 10, running before real users arrive. Confirmed by Oks 2026-12-06.

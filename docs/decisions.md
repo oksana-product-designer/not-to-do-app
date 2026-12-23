@@ -2,6 +2,12 @@
 
 Log of decisions for the Not To Do web app, newest first. Each entry: date, decision, reason.
 
+## 2026-12-20: Domain split on is-a.dev
+
+- Landing page and email sender on the root is-a.dev subdomain (for example `notodo.is-a.dev`), the app on a nested one (for example `app.notodo.is-a.dev`). Reason: is-a.dev's terms bar root subdomains behind a login page, and Oks prefers the free option for a non-commercial project.
+- Oks files the is-a.dev pull requests by hand, because is-a.dev closes requests written by AI. Order: landing page live on Vercel, root and `_vercel` records, then Resend's email records, then the app's nested name.
+- Fallback if is-a.dev refuses: buy a domain.
+
 ## 2026-12-09: Tokens and base components
 
 - `src/styles/tokens.css` holds every value from design.md, phone first with tablet and desktop overrides. Text styles are `.type-*` classes in `base.css`; each sets its default color role.
