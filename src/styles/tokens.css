@@ -276,6 +276,7 @@
   --size-icon: 24px;
   --size-icon-stroke: 1.5px;
   --size-dialog-width: 520px;
+  --size-auth-card-width: 410px;
   --size-focus-ring: 3px;
   --offset-focus-ring: 3px;
   --size-border: 1px;
@@ -325,8 +326,9 @@
   --field-border-error: var(--color-border-danger);
   --field-disabled-bg: var(--color-surface-neutral);
   --field-disabled-text: var(--color-text-secondary);
-  --field-placeholder: var(--color-text-secondary); /* subtle gray fails AA for placeholders */
-  --field-padding-x: var(--space-3);
+  --field-placeholder: var(--color-text-muted); /* Paper auth artboards 2026-12-20; 4.83:1 on white, passes AA */
+  --field-icon: var(--color-text-muted); /* icons and the password eye inside fields (Paper, 2026-12-20) */
+  --field-padding-x: var(--space-4); /* 16px sides (Paper auth artboards, 2026-12-20) */
 
   /* Checkbox (6.15) */
   --checkbox-border: var(--color-border-strong);

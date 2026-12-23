@@ -1,4 +1,4 @@
-/* design.md 6.15: 44px pill, 1px strong border, 12px sides,
+/* design.md 6.15: 44px pill, 1px strong border, 16px sides,
    label 8px above, hint or error under. */
 .field {
   display: flex;
@@ -49,7 +49,7 @@
 
 .icon {
   margin-left: var(--field-padding-x);
-  color: var(--color-text-secondary);
+  color: var(--field-icon);
 }
 
 .withIcon .input {
@@ -59,6 +59,7 @@
 /* The eye button's 44px target fills the field's height on the right. */
 .toggle {
   flex: none;
+  color: var(--field-icon);
   margin-right: calc(var(--size-border) * -1);
 }
 

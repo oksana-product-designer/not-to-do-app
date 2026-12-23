@@ -31,7 +31,7 @@ One persona: an individual office worker who procrastinates and finds it funny. 
 ## 5. Scope
 
 ### In the MVP
-1. Accounts: sign up, verify email, log in, log out, reset password, delete account.
+1. Accounts: sign up, verify email, sign in, log out, reset password, delete account.
 2. Not-to-dos: create, edit, track time, change status, archive, delete.
 3. Instead activities: preset list plus user-created ones.
 4. Projects: managed list on its own page; create, rename, archive, delete.
@@ -97,7 +97,7 @@ One persona: an individual office worker who procrastinates and finds it funny. 
 - An existing email shows an error without revealing whether that account is verified.
 - The landing page's "Start avoiding" button leads here; "Log in" leads to A2.
 
-**A2. Log in and out.** As a user, I log in with email and password and log out from any page.
+**A2. Sign in and log out.** As a user, I sign in with email and password and log out from any page. The screens say "Sign in" (Paper, decided 2026-12-20); the URL stays `/login`.
 - Wrong credentials show one generic error.
 - The session persists across browser restarts until logout.
 

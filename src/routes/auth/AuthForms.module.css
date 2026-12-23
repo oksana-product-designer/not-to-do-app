@@ -1,0 +1,46 @@
+/* Shared layout for the auth screens' forms (design.md 6.14, 6.15). */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.text {
+  color: var(--color-text-secondary);
+}
+
+.formError {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.centered {
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The live region stays in the page so screen readers catch the message,
+   but takes no space (and no gap) while it is empty. */
+.alertRegion:empty {
+  display: contents;
+}
+
+/* Terms of Service and Privacy Policy: underlined as in Paper, not links yet. */
+.underlined {
+  text-decoration: underline var(--size-border);
+  text-underline-offset: 3px;
+}

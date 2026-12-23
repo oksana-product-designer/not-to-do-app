@@ -32,3 +32,19 @@ Log of decisions for the Not To Do web app, newest first. Each entry: date, deci
 - Docs copied into `docs/` from the project files (PRD, design, architecture, IA). The project files stay the drafting copy until Oks says otherwise.
 - `vercel.json` sends every URL to `index.html`, so deep links and refreshes open the app instead of a Vercel 404 (architecture.md section 10).
 - Not set up yet, on purpose: Supabase, tokens.css, dnd-kit. Each has its own setup step.
+
+## 2026-12-20: Auth flow (A1 Sign up, A2 Log in and out, A3 Reset password)
+
+- Sign up keeps the Terms checkbox (Oks, 2026-12-20). "Terms of Service" and "Privacy Policy" are underlined as in Paper but are not links until those pages exist; the box is required.
+- No "Remember me" on log in: PRD A2 says sessions always last until logout. Proposed, pending Oks's OK.
+- Turnstile is left for the Resend step before launch. Until then the test mailer only reaches Supabase team members, so bots can't use up the email quota. Proposed, pending Oks's OK.
+- Sign up, Sign in, Forgot Password and the reset Check Your Email screen follow the Paper auth artboards Oks pasted (2026-12-20): 410px card (`--size-auth-card-width`, new), title plus subtitle, Paper's labels, placeholders and copy. Exclamation marks dropped and apostrophes curled, per the copy rules.
+- The screens say "Sign in", Paper's word (Oks chose it 2026-12-20). PRD A2, the IA and design.md updated; the URL stays `/login`, and the landing page's "Log in" button is the landing repo's to rename. "Log out" stays.
+- Not in Paper, built from the same card and marked proposed: verification Check Your Email, Email Verified, Set a New Password, This Link Has Expired.
+- Email links use Supabase's default (implicit) flow, so a verification link opened on another device or browser still works.
+- Signing up with an email that is already verified shows "This email already has an account". An unverified existing email gets a new verification link instead, which Supabase decides; the screen reads the same as a new sign up.
+- Log out sits on the placeholder home page until the header's avatar menu exists.
+- Browser tests run the app against the local Supabase and read emails from its local inbox (Mailpit).
+- Text field: 16px sides and muted-gray icons, placeholder and password eye, as in the Paper auth artboards (Oks, 2026-12-20). Muted gray is #6B7280, 4.83:1 on white, so placeholders still pass AA.
+- Vercel environment variables (2026-12-20): `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` must cover Preview as well as Production, or pull request previews can't start. Both point at not-to-do-dev for now, as Config (public) values; Production switches to not-to-do-prod when it exists. If a build lacks either, the app names the missing one on screen. Paste keys rather than retyping them: a retyped key with a digit 1 for a small letter l is rejected by Supabase, and sign up shows only the generic error. The Preview value lives on the entry shared by Development and Preview (Settings, Environments, Development), separate from the Production entry.
+- Auth background (2026-12-21): Oks's sky and hills still (2400x1600 JPEG, 143 KB) replaces the 1200x1500 landing crop, which looked blurry and washed out when stretched across wide screens. Same CSS: cover, anchored to the bottom. Converted from Display P3 to sRGB; dropping the P3 profile without converting washed the colors out.
