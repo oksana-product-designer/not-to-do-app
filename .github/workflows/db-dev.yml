@@ -37,6 +37,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The CLI asks this address how to reach the database, and hides the
+      # reason when the answer is no (it only says "IPv6 is not supported").
+      # Ask first, so an expired token or a paused project is named plainly.
+      - name: Check access to the dev project
+        run: |
+          code=$(curl -sS -o /tmp/pooler.json -w '%{http_code}' \
+            "https://api.supabase.com/v1/projects/$PROJECT_REF/config/database/pooler" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          if [ "$code" != 200 ]; then
+            echo "::error::Supabase refused the access token's request (HTTP $code): $(jq -r '.message // "no message"' /tmp/pooler.json)"
+            exit 1
+          fi
+          jq -e 'any(.[]; .database_type == "PRIMARY")' /tmp/pooler.json > /dev/null || {
+            echo "::error::Supabase returned no pooler address for the main database."
+            exit 1
+          }
       # --remote names the dev project explicitly; without it the CLI
       # targets a local database.
       - name: Show migrations waiting
