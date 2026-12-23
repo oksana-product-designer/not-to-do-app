@@ -268,6 +268,7 @@
   --size-button-height: 56px;
   --size-button-compact-height: 44px;
   --size-timer-button-height: 36px;
+  --size-timer-button-running-width: 136px; /* fixed, so ticking digits don't shift the row */
   --size-field-height: 44px; /* fields are 44px pills (Paper, 2026-12-07) */
   --size-checkbox: 20px;
   --size-touch-target: 44px;

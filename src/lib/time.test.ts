@@ -1,4 +1,14 @@
-import { dayRange, formatEstimate, formatTracked, formatWhen, nextHourToday, toDateTimeInput, trackedMinutes } from './time'
+import {
+  dayRange,
+  elapsedMs,
+  formatEstimate,
+  formatTimer,
+  formatTracked,
+  formatWhen,
+  nextHourToday,
+  toDateTimeInput,
+  trackedMinutes,
+} from './time'
 
 describe('time', () => {
   it('runs a day from midnight to midnight', () => {
@@ -23,15 +33,25 @@ describe('time', () => {
     expect(toDateTimeInput(nextHourToday(new Date(2026, 11, 23, 23, 10)))).toBe('2026-12-23T23:59')
   })
 
-  it('adds finished sessions and adjustments, and skips a running session', () => {
+  it('adds finished sessions, the running one so far, and adjustments', () => {
     expect(
-      trackedMinutes({
+      trackedMinutes(
+        {
         sessions: [
           { started_at: '2026-12-23T10:00:00Z', ended_at: '2026-12-23T11:30:00Z' },
           { started_at: '2026-12-23T12:00:00Z', ended_at: null },
         ],
         time_adjustments: [{ minutes: -15 }],
-      }),
-    ).toBe(75)
+      },
+        Date.parse('2026-12-23T12:20:00Z'),
+      ),
+    ).toBe(95)
+  })
+
+  it('shows the running timer, never negative and never past 12 hours', () => {
+    const start = Date.parse('2026-12-23T12:00:00Z')
+    expect(formatTimer(elapsedMs(start, start + 2_530_999))).toBe('0:42:10')
+    expect(formatTimer(elapsedMs(start, start - 5_000))).toBe('0:00:00')
+    expect(formatTimer(elapsedMs(start, start + 20 * 3_600_000))).toBe('12:00:00')
   })
 })

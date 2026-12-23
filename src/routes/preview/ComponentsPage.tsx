@@ -78,6 +78,8 @@ const sampleNotToDo: NotToDo = {
   time_adjustments: [],
 }
 
+const noTimer = { running: null, toggle: () => undefined }
+
 function DialogSample() {
   const [open, setOpen] = useState(false)
   return (
@@ -175,15 +177,15 @@ export function ComponentsPage() {
 
       <Group title="Not-to-do card">
         <div className={styles.narrow}>
-          <NotToDoCard notToDo={sampleNotToDo} today={sampleDay} />
+          <NotToDoCard notToDo={sampleNotToDo} today={sampleDay} timer={noTimer} />
         </div>
       </Group>
 
       <Group title="Tag, timer button, avatar, dialog">
         <div className={styles.items}>
           <Tag>Waffle Cone Project</Tag>
-          <TimerButton notToDo="a sample" />
-          <TimerButton notToDo="a disabled sample" disabled />
+          <TimerButton notToDo="a sample" elapsed={null} />
+          <TimerButton notToDo="a running sample" elapsed={2_530_000} />
           <Avatar size="small" name="Jonathan Smith" />
           <Avatar size="medium" emoji="🤖" />
           <DialogSample />

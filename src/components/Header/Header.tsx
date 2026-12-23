@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { NavLink } from 'react-router'
 import { Logo } from '../Logo/Logo.tsx'
 import { AvatarMenu } from './AvatarMenu.tsx'
@@ -15,9 +16,11 @@ const links = [
 type HeaderProps = {
   name: string
   onLogOut: () => void
+  /** The running timer, shown before the avatar. */
+  timer?: ReactNode
 }
 
-export function Header({ name, onLogOut }: HeaderProps) {
+export function Header({ name, onLogOut, timer }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.side}>
@@ -31,6 +34,7 @@ export function Header({ name, onLogOut }: HeaderProps) {
         ))}
       </nav>
       <div className={`${styles.side} ${styles.end}`}>
+        {timer}
         <AvatarMenu name={name} onLogOut={onLogOut} />
       </div>
     </header>

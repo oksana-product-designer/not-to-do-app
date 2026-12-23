@@ -40,6 +40,8 @@ export function useTodaysNotToDos(today: Date) {
   return useQuery({
     queryKey: [userId, 'notToDos', 'today', today.toISOString()],
     queryFn: () => fetchToday(today),
+    // Re-read on focus together with the timer, so card and header agree.
+    staleTime: 0,
   })
 }
 

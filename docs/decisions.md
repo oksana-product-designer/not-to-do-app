@@ -2,6 +2,17 @@
 
 Log of decisions for the Not To Do web app, newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Timer (T1 to T4)
+
+- Built together, plan approved by Oks. Automatic stop with its notice (T6) and manual editing (T5) stay separate stories.
+- Three database functions: `start_timer`, `stop_timer` and `running_timer`. The third only reads; the app needs it to pick the timer up after the tab was closed (T4) and to learn the server's clock.
+- `stop_timer` takes the not-to-do's id (architecture.md had no argument), so an old tab can't stop a timer started since on another device.
+- A session saves and shows 12 hours at most, already now, so a forgotten timer can't fill a week before T6 exists.
+- Timer calls wait for each other per user, so two tabs pressing at once end with one timer.
+- A card's tracked time includes the running session.
+- Proposed, pending Oks's OK: the running button and header timer (no Paper design, built from design.md 6.2 and 6.3), the header timer on phones too until the tab bar exists, and a failed start or stop shown in a small card at the bottom.
+- Your Activity and the week total say "soon" until D2 and D3, because a zero would now be wrong.
+
 ## 2026-12-23: Dashboard and new not-to-do (D1 Today, N1 Create)
 
 From the Paper dashboard Oks pasted (HA-0):

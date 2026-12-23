@@ -1,32 +1,14 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { admin } from '../privacy/localSupabase'
+import { signInNewUser } from './users'
 
 // The dashboard against the local Supabase: empty list, add by keyboard,
 // saved after a reload (PRD D1 and N1).
 
-/** Signs a new user in and returns their id. */
-async function signIn(page: Page): Promise<string> {
-  const email = `dash-${crypto.randomUUID()}@example.test`
-  const password = 'avoiding things'
-  const { data, error } = await admin.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: { name: 'Jonathan Smith' },
-  })
-  if (error) throw error
-  await page.goto('/login')
-  await page.getByLabel('Email Address', { exact: true }).fill(email)
-  await page.getByLabel('Password', { exact: true }).fill(password)
-  await page.getByRole('button', { name: 'Sign in' }).click()
-  await expect(page.getByText('Hi, Jonathan!')).toBeVisible()
-  return data.user.id
-}
-
 test('adds a not-to-do for today with the keyboard only', async ({ page }) => {
   // Noon, so "the next full hour" is always still today.
   await page.clock.setFixedTime(new Date(new Date().setHours(12, 0, 0, 0)))
-  await signIn(page)
+  await signInNewUser(page)
   await expect(page.getByText('Nothing to avoid today.')).toBeVisible()
 
   const add = page.getByRole('link', { name: 'New Not-to-do' })
@@ -70,7 +52,7 @@ test('adds a not-to-do for today with the keyboard only', async ({ page }) => {
 })
 
 test('keeps other days and archived not-to-dos off the list, and running ones on it', async ({ page }) => {
-  const userId = await signIn(page)
+  const { id: userId } = await signInNewUser(page)
   const activity = await admin.from('activities').select('id').is('user_id', null).limit(1).single()
   if (activity.error) throw activity.error
   const now = new Date()

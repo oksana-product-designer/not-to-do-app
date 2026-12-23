@@ -102,7 +102,7 @@ Deleting a project sets `project_id` to empty on its not-to-dos (`on delete set 
 - The browser only has the public "anon" key. It can do nothing that RLS doesn't allow.
 - The "service role" key, which bypasses RLS, lives only in Edge Function secrets. Never in the app code, never in the repo.
 - SQL functions:
-  - Functions users call (`start_timer`, `stop_timer`, `replace_activity`, the stats) run with the caller's rights (`security invoker`), so RLS still applies inside them.
+  - Functions users call (`running_timer`, `start_timer`, `stop_timer`, `replace_activity`, the stats) run with the caller's rights (`security invoker`), so RLS still applies inside them.
   - Only the admin functions and the cron job run with owner rights (`security definer`). Each one checks the caller's role first, sets an empty `search_path`, and is callable only by signed-in users (cron: by no one).
 - Admin: the `role` column is changed by hand in the Supabase dashboard, for Oks only. Admin screens call the functions above, which return only the AD2 and AD3 fields: name, email, dates, count of not-to-dos. No titles or activities (PRD AD4).
 - Privacy tests (PRD section 9), on every pull request:
@@ -120,8 +120,9 @@ Supabase Auth with "Confirm email" on and minimum password length 8. Turnstile r
 Supabase sends the link through Resend; we set its expiry to 1 hour. After a password change the app calls sign out with scope "others", which ends the other sessions.
 
 ### 6.3 Timer (T1 to T6)
-- Start: the app calls `start_timer(not_to_do_id)`. In one transaction it ends the user's running session (if any), starts a new one, and moves the not-to-do from Planning to Active. Stop calls `stop_timer()`.
-- Clock offset: every timer call also returns the server's current time. The app stores the difference from the browser clock and uses it for the display, so a laptop clock that runs fast or slow doesn't add or remove seconds, and the time is never negative.
+- Start: the app calls `start_timer(not_to_do_id)`. In one transaction it ends the user's running session (if any), starts a new one, and moves the not-to-do from Planning to Active. Stop calls `stop_timer(not_to_do_id)`: with the id, a stale tab can't stop a timer started since on another device. A session saves 12 hours at most.
+- On load and on focus the app calls `running_timer()`, which returns the running session, if any.
+- Clock offset: `start_timer` and `running_timer` also return the server's current time. The app stores the difference from the browser clock and uses it for the display, so a laptop clock that runs fast or slow doesn't add or remove seconds, and the time is never negative.
 - Display: the app computes `server now minus started_at` and redraws every second. Each tick reads the clock again instead of counting ticks, so the time never drifts, and a sleeping laptop shows the right time on wake.
 - Tab closed: nothing runs in the browser. The start time sits in the database, so on return the app reads it and shows the correct time (T4).
 - Other devices: the app refetches the running session when the tab regains focus. Supabase Realtime can push changes instantly; add it only if the refetch feels slow (decided 2026-12-06).
