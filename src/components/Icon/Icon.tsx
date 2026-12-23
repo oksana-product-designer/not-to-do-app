@@ -43,6 +43,7 @@ const paths = {
       <path d="M12 7.5v5.5M12 16.5v.01" />
     </>
   ),
+  chevronDown: <path d="M6 9.5l6 6 6-6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
 } as const
 

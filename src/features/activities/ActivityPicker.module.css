@@ -1,0 +1,59 @@
+.anchor {
+  position: relative;
+}
+
+.input {
+  padding-right: calc(var(--field-padding-x) + var(--size-icon) + var(--space-2));
+}
+
+.emoji {
+  margin-left: var(--field-padding-x);
+  font-family: var(--font-emoji);
+}
+
+.emoji + .input {
+  padding-left: var(--space-2);
+}
+
+.popup {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: var(--z-menu);
+  max-height: 200px;
+  padding: var(--space-2);
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-float);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-callout);
+  cursor: pointer;
+}
+
+.option:hover,
+.option[data-active] {
+  background: var(--color-overlay-hover);
+}
+
+.optionEmoji {
+  font-family: var(--font-emoji);
+}
+
+.none {
+  padding: var(--space-3);
+}

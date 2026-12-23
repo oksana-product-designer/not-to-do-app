@@ -1,10 +1,18 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Avatar } from '../../components/Avatar/Avatar.tsx'
 import { Button, ButtonLink, IconButton } from '../../components/Button/Button.tsx'
 import { Callout } from '../../components/Callout/Callout.tsx'
 import { Checkbox } from '../../components/Checkbox/Checkbox.tsx'
 import { Divider } from '../../components/Divider/Divider.tsx'
+import { Dialog } from '../../components/Dialog/Dialog.tsx'
+import { Header } from '../../components/Header/Header.tsx'
+import { NotToDoCard } from '../../components/NotToDoCard/NotToDoCard.tsx'
+import { Tag } from '../../components/Tag/Tag.tsx'
+import { SelectField } from '../../components/TextField/SelectField.tsx'
 import { TextField } from '../../components/TextField/TextField.tsx'
 import { TextLink } from '../../components/TextLink/TextLink.tsx'
+import { TimerButton } from '../../components/TimerButton/TimerButton.tsx'
+import type { NotToDo } from '../../features/notToDos/notToDosApi'
 import styles from './ComponentsPage.module.css'
 
 // A page for checking components by eye, not linked from the app.
@@ -56,6 +64,35 @@ const textStyles = [
   ['badge', 'Sample'],
   ['overline', 'Users'],
 ] as const
+
+const sampleDay = new Date(2026, 11, 23)
+const sampleNotToDo: NotToDo = {
+  id: 'sample',
+  title: 'Authorisation Flow',
+  when_at: new Date(2026, 11, 23, 16, 30).toISOString(),
+  estimate_minutes: 60,
+  status: 'planning',
+  activity: { name: 'Online shopping', emoji: '🛍️' },
+  project: { name: 'Project Unicorn Party' },
+  sessions: [{ started_at: '2026-12-22T10:00:00Z', ended_at: '2026-12-22T13:12:00Z' }],
+  time_adjustments: [],
+}
+
+function DialogSample() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button variant="outlined" onClick={() => setOpen(true)}>
+        Open dialog
+      </Button>
+      {open && (
+        <Dialog title="Dialog" onClose={() => setOpen(false)}>
+          <p className="type-body">Escape or the X closes it, and focus returns to the button.</p>
+        </Dialog>
+      )}
+    </>
+  )
+}
 
 export function ComponentsPage() {
   return (
@@ -120,6 +157,36 @@ export function ComponentsPage() {
           <TextField label="Email" type="email" defaultValue="jonathan@work" icon="mail" error="Enter an email address like name@work.com" />
           <TextField label="Name" placeholder="Jonathan" />
           <TextField label="Email" type="email" defaultValue="jonathan@work.com" icon="mail" disabled />
+        </div>
+      </Group>
+
+      <Group title="Select">
+        <div className={styles.fields}>
+          <SelectField label="Project">
+            <option>No project</option>
+            <option>Waffle Cone Project</option>
+          </SelectField>
+        </div>
+      </Group>
+
+      <Group title="Header">
+        <Header name="Jonathan Smith" onLogOut={() => undefined} />
+      </Group>
+
+      <Group title="Not-to-do card">
+        <div className={styles.narrow}>
+          <NotToDoCard notToDo={sampleNotToDo} today={sampleDay} />
+        </div>
+      </Group>
+
+      <Group title="Tag, timer button, avatar, dialog">
+        <div className={styles.items}>
+          <Tag>Waffle Cone Project</Tag>
+          <TimerButton notToDo="a sample" />
+          <TimerButton notToDo="a disabled sample" disabled />
+          <Avatar size="small" name="Jonathan Smith" />
+          <Avatar size="medium" emoji="🤖" />
+          <DialogSample />
         </div>
       </Group>
 

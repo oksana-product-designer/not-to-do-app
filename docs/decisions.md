@@ -2,6 +2,29 @@
 
 Log of decisions for the Not To Do web app, newest first. Each entry: date, decision, reason.
 
+## 2026-12-23: Dashboard and new not-to-do (D1 Today, N1 Create)
+
+From the Paper dashboard Oks pasted (HA-0):
+- Side columns are 302px and column gaps 24px (were 348px and 32px in design.md). The newer artboard wins; design.md and tokens.css updated.
+- Paper's "Analytics" link stays out (PRD section 5). The header shows the IA's links: Dashboard, Not-to-do’s, Projects, Activity log. The last three open a short placeholder page until their stories.
+
+Until their own stories:
+- "Start avoiding" shows disabled until T1. Your Activity and the week total show their empty state until D2 and D3; no made-up numbers.
+- The avatar menu holds Log out only. Avatars show initials until S2. The logo is Paper's NT mark, in Spline Sans, until Oks's logo exists.
+- Phones have no bottom tab bar yet; it comes with the board, the first page worth switching to.
+
+Proposed, pending Oks's OK:
+- When starts at the next full hour today, so a new not-to-do lands on today's list. If saved for another day or without a date, a line says so.
+- The greeting uses the first word of the name. The PRD's "Estimation" is the label everywhere (design.md 6.14 said "Duration").
+- The new not-to-do dialog has no Paper design; it follows design.md 6.14 and 6.15.
+- Below 1280px today's list comes first, then the two stats blocks, and the week total gets a white surface because it can land on the hills.
+- The background photo stays fixed while the page scrolls, so long lists never run past it.
+- Empty fields on a card read "Whenever" and "None".
+
+Technical:
+- Dialogs use the browser's own `<dialog>`: focus stays inside, Escape closes, focus returns.
+- Cached data is stored per user id and cleared on log out, so the next person on the same browser never sees it.
+
 ## 2026-12-20: Domain split on is-a.dev
 
 - Landing page and email sender on the root is-a.dev subdomain (for example `notodo.is-a.dev`), the app on a nested one (for example `app.notodo.is-a.dev`). Reason: is-a.dev's terms bar root subdomains behind a login page, and Oks prefers the free option for a non-commercial project.

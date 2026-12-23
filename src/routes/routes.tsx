@@ -1,4 +1,5 @@
 import { Outlet, type RouteObject } from 'react-router'
+import { AppLayout } from '../components/AppLayout/AppLayout.tsx'
 import { AuthProvider } from '../features/auth/AuthProvider.tsx'
 import { PublicOnly, RequireAuth } from '../features/auth/guards.tsx'
 import { ForgotPage } from './auth/ForgotPage.tsx'
@@ -6,8 +7,10 @@ import { LogInPage } from './auth/LogInPage.tsx'
 import { ResetPage } from './auth/ResetPage.tsx'
 import { SignUpPage } from './auth/SignUpPage.tsx'
 import { VerifyPage } from './auth/VerifyPage.tsx'
-import { HomePage } from './home/HomePage.tsx'
+import { DashboardPage } from './dashboard/DashboardPage.tsx'
+import { NewNotToDoDialog } from './dashboard/NewNotToDoDialog.tsx'
 import { NotFoundPage } from './not-found/NotFoundPage.tsx'
+import { PlaceholderPage } from './placeholder/PlaceholderPage.tsx'
 import { AuthPreviewPage } from './preview/AuthPreviewPage.tsx'
 import { ComponentsPage } from './preview/ComponentsPage.tsx'
 
@@ -22,7 +25,27 @@ export const routes: RouteObject[] = [
     ),
     children: [
       // App pages: signed-in people only.
-      { element: <RequireAuth />, children: [{ path: '/', element: <HomePage /> }] },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            element: <AppLayout />,
+            children: [
+              {
+                element: <DashboardPage />,
+                children: [
+                  { path: '/', element: null },
+                  // Opens over the dashboard, so a refresh lands in the same place (IA URL map).
+                  { path: '/not-to-dos/new', element: <NewNotToDoDialog /> },
+                ],
+              },
+              { path: '/not-to-dos', element: <PlaceholderPage title="Not-to-do’s" /> },
+              { path: '/projects', element: <PlaceholderPage title="Projects" /> },
+              { path: '/log', element: <PlaceholderPage title="Activity log" /> },
+            ],
+          },
+        ],
+      },
       // Auth forms: signed-out people only.
       {
         element: <PublicOnly />,

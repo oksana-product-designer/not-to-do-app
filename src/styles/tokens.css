@@ -260,8 +260,8 @@
   --layout-page-padding-x: 16px;
   --layout-page-padding-top: 24px;
   --layout-stack-gap: var(--space-5);
-  --layout-column-gap: var(--space-6);
-  --layout-side-column: 348px;
+  --layout-column-gap: var(--space-5);
+  --layout-side-column: 302px; /* Paper dashboard, 2026-12-23 */
   --layout-card-gap: var(--space-4);
 
   /* ---------- Sizes (4) ---------- */
@@ -275,6 +275,8 @@
   --size-avatar-m: 56px;
   --size-icon: 24px;
   --size-icon-stroke: 1.5px;
+  --size-icon-s-width: 8px;
+  --size-icon-s-height: 12px;
   --size-dialog-width: 520px;
   --size-auth-card-width: 410px;
   --size-focus-ring: 3px;

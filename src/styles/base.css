@@ -75,6 +75,11 @@ textarea {
   outline-offset: var(--offset-focus-ring);
 }
 
+/* The page behind an open dialog doesn't scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* Present for screen readers, invisible on screen. */
 .visually-hidden {
   position: absolute;

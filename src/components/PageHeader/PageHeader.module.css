@@ -1,0 +1,48 @@
+.row {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) 0;
+  border-bottom: var(--size-border) solid var(--color-border-rule);
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.greeting:empty,
+.action:empty {
+  display: none;
+}
+
+.title {
+  text-align: center;
+}
+
+.action > * {
+  width: 100%;
+}
+
+/* Equal sides keep the title centred, with or without a greeting. */
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .greeting:empty,
+  .action:empty {
+    display: block;
+  }
+
+  .action {
+    justify-self: end;
+  }
+
+  .action > * {
+    min-width: 200px;
+  }
+}

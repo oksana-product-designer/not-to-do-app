@@ -1,0 +1,105 @@
+.header {
+  position: relative;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-header);
+}
+
+/* Equal sides keep the links centred whatever the logo's width. */
+.side {
+  display: flex;
+  flex: 1;
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+/* Phones get a bottom tab bar instead (design.md 6.18), built with the board. */
+.nav {
+  display: none;
+  gap: var(--space-5);
+}
+
+.link {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover,
+.link[aria-current='page'] {
+  color: var(--color-text-primary);
+}
+
+.link[aria-current='page'] {
+  text-decoration: underline var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.menuRoot {
+  position: relative;
+}
+
+/* 44px hit area around the 32px avatar, without making the header taller. */
+.trigger {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  margin: calc((var(--size-avatar-s) - var(--size-touch-target)) / 2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  background: var(--color-overlay-hover);
+}
+
+.trigger:active {
+  background: var(--color-overlay-pressed);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-5));
+  right: 0;
+  z-index: var(--z-menu);
+  min-width: 200px;
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-float);
+}
+
+.item {
+  width: 100%;
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-callout);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--color-overlay-hover);
+}
+
+.item:active {
+  background: var(--color-overlay-pressed);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: flex;
+  }
+}

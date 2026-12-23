@@ -38,6 +38,11 @@ async function fillLogIn(page: Page, email: string, password: string) {
   await page.getByRole('button', { name: 'Sign in' }).click()
 }
 
+async function logOut(page: Page) {
+  await page.getByRole('button', { name: 'Account menu' }).click()
+  await page.getByRole('menuitem', { name: 'Log out' }).click()
+}
+
 test('sign up, verify, log out, log in and reset the password', async ({ page }) => {
   test.skip(!(await mailpitUp()), 'Needs local Supabase: npx supabase start')
   const email = `e2e-${Date.now()}@example.com`
@@ -62,13 +67,13 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await page.goto(await linkFromEmail(email, /confirm/i))
   await expect(page.getByRole('heading', { level: 1, name: 'Email Verified' })).toBeVisible()
   await page.getByRole('link', { name: 'Go to dashboard' }).click()
-  await expect(page.getByText('Signed in as Test Avoider.')).toBeVisible()
+  await expect(page.getByText('Hi, Test!')).toBeVisible()
 
   // A1: signing up again with the same email shows an error.
   // A2: the session survives a reload; log out works.
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
-  await page.getByRole('button', { name: 'Log out' }).click()
+  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible()
+  await logOut(page)
   await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
   await page.goto('/signup')
@@ -84,8 +89,8 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await fillLogIn(page, email, 'wrong password')
   await expect(page.getByRole('alert')).toContainText('That email and password don’t match.')
   await fillLogIn(page, email, password)
-  await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
-  await page.getByRole('button', { name: 'Log out' }).click()
+  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible()
+  await logOut(page)
   await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
   // Wait for log out to finish before opening a signed-out page.
@@ -98,8 +103,8 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
   await page.goto(resetLink)
   await page.getByLabel('New password', { exact: true }).fill('second password')
   await page.getByRole('button', { name: 'Save password' }).click()
-  await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
-  await page.getByRole('button', { name: 'Log out' }).click()
+  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible()
+  await logOut(page)
   await expect(page.getByRole('heading', { level: 1, name: 'Welcome Back' })).toBeVisible()
 
   // A3: the link works once.
@@ -108,5 +113,5 @@ test('sign up, verify, log out, log in and reset the password', async ({ page })
 
   await page.goto('/login')
   await fillLogIn(page, email, 'second password')
-  await expect(page.getByRole('button', { name: 'Log out' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Account menu' })).toBeVisible()
 })

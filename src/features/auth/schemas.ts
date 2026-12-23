@@ -38,7 +38,7 @@ export type LogInValues = z.infer<typeof logInSchema>
 /** Field name to first error message, for showing under each field. */
 export type FieldErrors<T> = Partial<Record<keyof T, string>>
 
-export function fieldErrors<T>(error: z.ZodError<T>): FieldErrors<T> {
+export function fieldErrors<T>(error: z.ZodError<T> | z.ZodError<unknown>): FieldErrors<T> {
   const out: Record<string, string> = {}
   for (const issue of error.issues) {
     const key = String(issue.path[0] ?? '')
