@@ -11,6 +11,8 @@ const fake = vi.hoisted(() => {
   // Rows each table answers with, and every row inserted.
   const tables: Record<string, unknown> = {}
   const inserted: { table: string; row: unknown }[] = []
+  // What each database function answers with.
+  const rpc = vi.fn(async (_name: string, _args?: unknown): Promise<{ data: unknown; error: unknown }> => ({ data: [], error: null }))
   function from(table: string) {
     const answer = Promise.resolve({ data: tables[table] ?? [], error: null })
     // Every filter returns the same query; awaiting it gives the table's rows.
@@ -33,6 +35,7 @@ const fake = vi.hoisted(() => {
     tables,
     inserted,
     from,
+    rpc,
     emit(event: string, session: unknown) {
       state.session = session
       listeners.forEach((listener) => listener(event, session))
@@ -52,7 +55,7 @@ const fake = vi.hoisted(() => {
     },
   }
 })
-vi.mock('../lib/supabase', () => ({ supabase: { auth: fake.auth, from: fake.from } }))
+vi.mock('../lib/supabase', () => ({ supabase: { auth: fake.auth, from: fake.from, rpc: fake.rpc } }))
 
 import { routes } from './routes.tsx'
 
@@ -287,5 +290,54 @@ describe('new not-to-do (PRD N1)', () => {
       },
     ])
     expect(router.state.location.pathname).toBe('/')
+  })
+})
+
+describe('timer (PRD T1, T2)', () => {
+  const card = {
+    id: 'n1',
+    title: 'Expense report',
+    when_at: new Date().toISOString(),
+    estimate_minutes: null,
+    status: 'planning',
+    activity: { name: 'Video gaming', emoji: '🎮' },
+    project: null,
+    sessions: [],
+    time_adjustments: [],
+  }
+
+  beforeEach(() => {
+    fake.state.session = session
+    fake.tables.not_to_dos = [card]
+    fake.rpc.mockImplementation(async () => ({ data: [], error: null }))
+  })
+
+  it('starts from the card, shows in the header, and stops from there', async () => {
+    fake.rpc.mockImplementation(async (name) => {
+      const now = new Date().toISOString()
+      if (name === 'start_timer') {
+        return { data: [{ not_to_do_id: 'n1', title: card.title, started_at: now, server_now: now }], error: null }
+      }
+      return { data: name === 'stop_timer' ? [{ ended_at: now }] : [], error: null }
+    })
+    renderAt('/')
+    fireEvent.click(await screen.findByRole('button', { name: 'Start avoiding Expense report' }))
+    await waitFor(() => expect(screen.getAllByRole('button', { name: 'Stop Expense report' })).toHaveLength(2))
+    expect(screen.getByText('Timer started: Expense report')).toBeInTheDocument()
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Stop Expense report' })[0]!)
+    expect(await screen.findByRole('button', { name: 'Start avoiding Expense report' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Stop Expense report' })).not.toBeInTheDocument()
+    expect(fake.rpc).toHaveBeenCalledWith('stop_timer', { p_not_to_do_id: 'n1' })
+  })
+
+  it('says so when the timer can’t start', async () => {
+    fake.rpc.mockImplementation(async (name) =>
+      name === 'start_timer' ? { data: null, error: new Error('offline') } : { data: [], error: null },
+    )
+    renderAt('/')
+    fireEvent.click(await screen.findByRole('button', { name: 'Start avoiding Expense report' }))
+    expect(await screen.findByText(/Couldn’t start the timer/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Start avoiding Expense report' })).toBeInTheDocument()
   })
 })

@@ -31,13 +31,19 @@
   --timer-overlay: var(--color-overlay-pressed);
 }
 
+.running {
+  justify-content: center;
+  width: var(--size-timer-button-running-width);
+  background-color: var(--color-accent-live);
+}
+
 .button:disabled {
   --timer-overlay: transparent;
   color: var(--button-disabled-text);
   cursor: not-allowed;
 }
 
-.play {
+.icon {
   width: var(--size-icon-s-width);
   height: var(--size-icon-s-height);
   fill: currentColor;

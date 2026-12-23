@@ -243,6 +243,7 @@ Sizes:
 | `--size-button-height` | 56px | standard button |
 | `--size-button-compact-height` | 44px | compact button, header |
 | `--size-timer-button-height` | 36px | timer button in cards |
+| `--size-timer-button-running-width` | 136px | timer button while running, from the landing page |
 | `--size-field-height` | 44px | text fields (6.15) |
 | `--size-checkbox` | 20px | checkbox box (6.15) |
 | `--size-touch-target` | 44px | minimum hit area; the 36px timer button gets a 44px hit area |

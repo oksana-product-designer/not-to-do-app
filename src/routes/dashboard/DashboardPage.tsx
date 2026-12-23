@@ -6,6 +6,7 @@ import { NotToDoCard } from '../../components/NotToDoCard/NotToDoCard.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { useTodaysNotToDos } from '../../features/notToDos/notToDosApi'
 import { useProfile } from '../../features/profile/useProfile'
+import { useTimer } from '../../features/timer/timerContext'
 import { formatWhen, isSameDay } from '../../lib/time'
 import { useToday } from '../../lib/useToday'
 import styles from './DashboardPage.module.css'
@@ -24,6 +25,7 @@ function savedMessage(when: Date | null): string {
 export function DashboardPage() {
   const today = useToday()
   const profile = useProfile()
+  const timer = useTimer()
   const notToDos = useTodaysNotToDos(today)
   const [notice, setNotice] = useState<string | null>(null)
   const firstName = profile.data?.name.split(/\s+/)[0]
@@ -74,7 +76,7 @@ export function DashboardPage() {
             <ul className={styles.list}>
               {notToDos.data.map((notToDo) => (
                 <li key={notToDo.id}>
-                  <NotToDoCard notToDo={notToDo} today={today} />
+                  <NotToDoCard notToDo={notToDo} today={today} timer={timer} />
                 </li>
               ))}
             </ul>

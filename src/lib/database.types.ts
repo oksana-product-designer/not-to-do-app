@@ -137,7 +137,21 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "running_timer":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "not_to_do_id": string,"server_now": string,"started_at": string,"title": string
+            }[]
+                           },
+"start_timer":
+{ Args: { "p_not_to_do_id": string }; Returns: {
+              "not_to_do_id": string,"server_now": string,"started_at": string,"title": string
+            }[]
+                           },
+"stop_timer":
+{ Args: { "p_not_to_do_id": string }; Returns: {
+              "ended_at": string
+            }[]
+                           }
           }
           Enums: {
             [_ in never]: never

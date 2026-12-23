@@ -54,15 +54,29 @@ type TrackedParts = {
   time_adjustments: { minutes: number }[]
 }
 
+/** A session never counts past 12 hours (PRD T6). */
+const MAX_SESSION = 12 * 60 * MINUTE
+
+/** Length of a session in milliseconds, from 0 to 12 hours. */
+export function elapsedMs(startedAt: number, now: number): number {
+  return Math.min(Math.max(now - startedAt, 0), MAX_SESSION)
+}
+
+/** The running timer: "0:42:10". */
+export function formatTimer(ms: number): string {
+  const seconds = Math.floor(ms / 1000)
+  const two = (n: number) => String(n).padStart(2, '0')
+  return `${Math.floor(seconds / 3600)}:${two(Math.floor(seconds / 60) % 60)}:${two(seconds % 60)}`
+}
+
 /**
- * Tracked time in minutes: finished sessions plus manual adjustments
- * (architecture.md section 4). The running session joins with story T1, which
- * brings the server clock offset it needs.
+ * Tracked time in minutes: finished sessions, the running session up to
+ * `serverNow`, and manual adjustments (architecture.md section 4).
  */
-export function trackedMinutes({ sessions, time_adjustments }: TrackedParts): number {
-  const tracked = sessions.reduce(
-    (sum, s) => (s.ended_at ? sum + (Date.parse(s.ended_at) - Date.parse(s.started_at)) / MINUTE : sum),
-    0,
-  )
-  return time_adjustments.reduce((sum, a) => sum + a.minutes, tracked)
+export function trackedMinutes({ sessions, time_adjustments }: TrackedParts, serverNow: number): number {
+  const tracked = sessions.reduce((sum, s) => {
+    const started = Date.parse(s.started_at)
+    return sum + (s.ended_at ? Date.parse(s.ended_at) - started : elapsedMs(started, serverNow))
+  }, 0)
+  return time_adjustments.reduce((sum, a) => sum + a.minutes, tracked / MINUTE)
 }

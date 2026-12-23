@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import type { NotToDo } from '../../features/notToDos/notToDosApi'
-import { formatEstimate, formatTracked, formatWhen, trackedMinutes } from '../../lib/time'
+import type { Timer } from '../../features/timer/timerContext'
+import { useServerNow } from '../../features/timer/useServerNow'
+import { elapsedMs, formatEstimate, formatTracked, formatWhen, trackedMinutes } from '../../lib/time'
 import { Tag } from '../Tag/Tag.tsx'
 import { TimerButton } from '../TimerButton/TimerButton.tsx'
 import styles from './NotToDoCard.module.css'
@@ -17,8 +19,12 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-export function NotToDoCard({ notToDo, today }: { notToDo: NotToDo; today: Date }) {
-  const { title, project, activity, when_at, estimate_minutes } = notToDo
+type NotToDoCardProps = { notToDo: NotToDo; today: Date; timer: Timer }
+
+export function NotToDoCard({ notToDo, today, timer }: NotToDoCardProps) {
+  const running = timer.running?.notToDoId === notToDo.id ? timer.running : null
+  const now = useServerNow(running)
+  const { id, title, project, activity, when_at, estimate_minutes } = notToDo
   return (
     <article className={styles.card}>
       <div className={styles.top}>
@@ -39,11 +45,14 @@ export function NotToDoCard({ notToDo, today }: { notToDo: NotToDo; today: Date 
       </dl>
       <div className={styles.bottom}>
         <p className={styles.tracked}>
-          <span className="type-number-s">{formatTracked(trackedMinutes(notToDo))}</span>{' '}
+          <span className="type-number-s">{formatTracked(trackedMinutes(notToDo, now))}</span>{' '}
           <span className="type-label">tracked</span>
         </p>
-        {/* Disabled until story T1 adds the timer. */}
-        <TimerButton notToDo={title} disabled />
+        <TimerButton
+          notToDo={title}
+          elapsed={running ? elapsedMs(running.startedAt, now) : null}
+          onClick={() => timer.toggle({ id, title })}
+        />
       </div>
     </article>
   )

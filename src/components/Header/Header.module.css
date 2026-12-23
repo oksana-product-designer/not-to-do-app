@@ -1,9 +1,11 @@
 .header {
   position: relative;
+  gap: var(--space-3);
   z-index: var(--z-header);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: calc(var(--size-avatar-s) + 2 * var(--space-4));
   padding: var(--space-4);
   border-radius: var(--radius-pill);
   background: var(--color-surface-default);
@@ -16,7 +18,10 @@
   flex: 1;
 }
 
+/* Room for the 44px hit areas of the timer and the avatar side by side. */
 .end {
+  gap: var(--space-4);
+  align-items: center;
   justify-content: flex-end;
 }
 
