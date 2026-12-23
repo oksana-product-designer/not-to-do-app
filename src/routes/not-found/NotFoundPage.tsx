@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import styles from '../home/HomePage.module.css'
+import styles from './NotFoundPage.module.css'
 
 export function NotFoundPage() {
   return (

@@ -1,6 +1,7 @@
 import { useId, useState, type InputHTMLAttributes } from 'react'
 import { IconButton } from '../Button/Button.tsx'
 import { Icon, type IconName } from '../Icon/Icon.tsx'
+import { FieldNote } from './FieldNote.tsx'
 import styles from './TextField.module.css'
 
 // design.md 6.15. Label above a 44px pill input, optional icon on the left,
@@ -61,18 +62,7 @@ export function TextField({ label, icon, helper, error, type = 'text', id, class
           />
         )}
       </div>
-      {error ? (
-        <p id={noteId} className={`${styles.note} type-error`}>
-          <Icon name="alert" small />
-          {error}
-        </p>
-      ) : (
-        helper && (
-          <p id={noteId} className={`${styles.note} type-helper`}>
-            {helper}
-          </p>
-        )
-      )}
+      <FieldNote id={noteId} error={error} helper={helper} />
     </div>
   )
 }

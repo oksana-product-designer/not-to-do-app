@@ -232,8 +232,8 @@ Layout:
 | `--layout-page-padding-x` | 80px desktop, 32px tablet, 16px phone | design shows 80 at 1440; smaller sizes proposed |
 | `--layout-page-padding-top` | 24px | header distance from the top |
 | `--layout-stack-gap` | 24px (`--space-5`) | header, page header and content |
-| `--layout-column-gap` | 32px (`--space-6`) | dashboard columns |
-| `--layout-side-column` | 348px | dashboard left and right columns; centre takes the rest |
+| `--layout-column-gap` | 24px (`--space-5`) | dashboard columns (Paper, 2026-12-23) |
+| `--layout-side-column` | 302px | dashboard left and right columns; centre takes the rest (Paper, 2026-12-23) |
 | `--layout-card-gap` | 16px (`--space-4`) | between stacked cards |
 
 Sizes:

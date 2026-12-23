@@ -1,0 +1,57 @@
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-5) var(--layout-page-padding-x);
+  overflow-y: auto;
+  border: 0;
+  background: var(--dialog-bg);
+  color: var(--color-text-primary);
+  animation: rise var(--duration-dialog) var(--ease-enter);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dialog-gap);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay-scrim);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--size-border) solid var(--color-border-rule);
+}
+
+/* Lines the X up with the content edge; its 44px hit area hangs outside. */
+.close {
+  flex: none;
+  margin: calc((var(--size-icon) - var(--size-touch-target)) / 2);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+
+@media (min-width: 768px) {
+  .dialog {
+    max-width: var(--size-dialog-width);
+    height: fit-content;
+    max-height: calc(100dvh - 2 * var(--space-5));
+    margin: auto;
+    padding: var(--dialog-padding);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-float);
+  }
+}

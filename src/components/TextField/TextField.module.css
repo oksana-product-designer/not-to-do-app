@@ -88,3 +88,18 @@
   align-items: flex-start;
   gap: var(--space-1);
 }
+
+/* Select: the browser's arrow gives way to our chevron. */
+.select {
+  appearance: none;
+  padding-right: calc(var(--field-padding-x) + var(--size-icon) + var(--space-2));
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  right: var(--field-padding-x);
+  color: var(--field-icon);
+  pointer-events: none;
+}

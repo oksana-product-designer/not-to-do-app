@@ -1,0 +1,22 @@
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-pill);
+}
+
+.small {
+  width: var(--size-avatar-s);
+  height: var(--size-avatar-s);
+  border: var(--size-border) solid var(--color-border-tag);
+  background: var(--color-surface-neutral);
+}
+
+.medium {
+  width: var(--size-avatar-m);
+  height: var(--size-avatar-m);
+  background: var(--color-surface-default);
+  font-family: var(--font-emoji);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}

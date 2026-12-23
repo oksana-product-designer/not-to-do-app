@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, vi } from 'vitest'
@@ -7,8 +8,31 @@ const fake = vi.hoisted(() => {
   type Listener = (event: string, session: unknown) => void
   const listeners = new Set<Listener>()
   const state = { session: null as unknown }
+  // Rows each table answers with, and every row inserted.
+  const tables: Record<string, unknown> = {}
+  const inserted: { table: string; row: unknown }[] = []
+  function from(table: string) {
+    const answer = Promise.resolve({ data: tables[table] ?? [], error: null })
+    // Every filter returns the same query; awaiting it gives the table's rows.
+    const query: object = new Proxy(answer, {
+      get(target, key) {
+        if (key === 'then') return target.then.bind(target)
+        if (key === 'insert') {
+          return (row: unknown) => {
+            inserted.push({ table, row })
+            return query
+          }
+        }
+        return () => query
+      },
+    })
+    return query
+  }
   return {
     state,
+    tables,
+    inserted,
+    from,
     emit(event: string, session: unknown) {
       state.session = session
       listeners.forEach((listener) => listener(event, session))
@@ -28,7 +52,7 @@ const fake = vi.hoisted(() => {
     },
   }
 })
-vi.mock('../lib/supabase', () => ({ supabase: { auth: fake.auth } }))
+vi.mock('../lib/supabase', () => ({ supabase: { auth: fake.auth, from: fake.from } }))
 
 import { routes } from './routes.tsx'
 
@@ -36,13 +60,24 @@ const session = { user: { id: 'u1', user_metadata: { name: 'Oks' } } }
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
+  render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  )
   return router
 }
 
 beforeEach(() => {
   vi.clearAllMocks()
   fake.state.session = null
+  fake.inserted.length = 0
+  fake.tables.profiles = { name: 'Oks Popova' }
+  fake.tables.activities = [
+    { id: 'a1', name: 'Online shopping', emoji: '🛍️' },
+    { id: 'a2', name: 'Video gaming', emoji: '🎮' },
+  ]
+  fake.tables.not_to_dos = []
 })
 
 describe('routes', () => {
@@ -52,18 +87,19 @@ describe('routes', () => {
     expect(router.state.location.pathname).toBe('/login')
   })
 
-  it('shows the home page to signed-in people, with a way to log out (PRD A2)', async () => {
+  it('shows the dashboard to signed-in people, with a way to log out (PRD A2)', async () => {
     fake.state.session = session
     renderAt('/')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Not To Do' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Log out' }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Today’s Not-to-do’s' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Account menu' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Log out' }))
     expect(fake.auth.signOut).toHaveBeenCalled()
   })
 
   it('skips the auth forms for signed-in people', async () => {
     fake.state.session = session
     const router = renderAt('/signup')
-    await screen.findByRole('heading', { level: 1, name: 'Not To Do' })
+    await screen.findByRole('heading', { level: 1, name: 'Today’s Not-to-do’s' })
     expect(router.state.location.pathname).toBe('/')
   })
 
@@ -134,7 +170,7 @@ describe('log in (PRD A2)', () => {
     fireEvent.change(await screen.findByLabelText('Email Address'), { target: { value: 'oks@example.com' } })
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: '12345678' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
-    await screen.findByRole('heading', { level: 1, name: 'Not To Do' })
+    await screen.findByRole('heading', { level: 1, name: 'Today’s Not-to-do’s' })
     expect(router.state.location.pathname).toBe('/')
   })
 
@@ -177,8 +213,79 @@ describe('reset password (PRD A3)', () => {
     fake.emit('PASSWORD_RECOVERY', session)
     fireEvent.change(await screen.findByLabelText('New password'), { target: { value: 'a new password' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save password' }))
-    await screen.findByRole('heading', { level: 1, name: 'Not To Do' })
+    await screen.findByRole('heading', { level: 1, name: 'Today’s Not-to-do’s' })
     expect(fake.auth.signOut).toHaveBeenCalledWith({ scope: 'others' })
+    expect(router.state.location.pathname).toBe('/')
+  })
+})
+
+describe('dashboard (PRD D1)', () => {
+  beforeEach(() => {
+    fake.state.session = session
+  })
+
+  it('invites the person to add one when today is empty', async () => {
+    renderAt('/')
+    expect(await screen.findByText(/Nothing to avoid today/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Add a not-to-do' })).toHaveAttribute('href', '/not-to-dos/new')
+    expect(await screen.findByText('Hi, Oks!')).toBeInTheDocument()
+  })
+
+  it('shows a card with every field and the tracked time', async () => {
+    const at = new Date()
+    at.setHours(14, 0, 0, 0)
+    fake.tables.not_to_dos = [
+      {
+        id: 'n1',
+        title: 'Authorisation Flow',
+        when_at: at.toISOString(),
+        estimate_minutes: 90,
+        status: 'planning',
+        activity: { name: 'Online shopping', emoji: '🛍️' },
+        project: { name: 'Project Unicorn Party' },
+        sessions: [{ started_at: '2026-12-23T10:00:00Z', ended_at: '2026-12-23T13:12:00Z' }],
+        time_adjustments: [],
+      },
+    ]
+    renderAt('/')
+    const card = await screen.findByRole('article')
+    for (const text of ['Authorisation Flow', 'Project Unicorn Party', 'Today, 2:00 PM', '1h 30m', '3h 12m']) {
+      expect(card).toHaveTextContent(text)
+    }
+  })
+})
+
+describe('new not-to-do (PRD N1)', () => {
+  beforeEach(() => {
+    fake.state.session = session
+  })
+
+  it('checks the required fields before saving', async () => {
+    renderAt('/not-to-dos/new')
+    fireEvent.click(await screen.findByRole('button', { name: 'Add New Not-to-do' }))
+    expect(await screen.findByText('Name the thing you’re avoiding.')).toBeInTheDocument()
+    expect(screen.getByText('Pick what you’ll do instead.')).toBeInTheDocument()
+    expect(fake.inserted).toEqual([])
+  })
+
+  it('finds an Instead activity by name, saves and says where it went', async () => {
+    const router = renderAt('/not-to-dos/new')
+    fireEvent.change(await screen.findByLabelText('Title'), { target: { value: 'Expense report' } })
+    fireEvent.change(screen.getByLabelText('When'), { target: { value: '' } })
+    fireEvent.change(screen.getByLabelText('Hours'), { target: { value: '3' } })
+    const instead = screen.getByRole('combobox', { name: 'Instead' })
+    fireEvent.change(instead, { target: { value: 'gam' } })
+    await waitFor(() => expect(screen.getAllByRole('option')).toHaveLength(1))
+    fireEvent.keyDown(instead, { key: 'Enter' })
+    expect(instead).toHaveValue('Video gaming')
+    fireEvent.click(screen.getByRole('button', { name: 'Add New Not-to-do' }))
+    expect(await screen.findByText('Saved without a date, so it’s not on today’s list.')).toBeInTheDocument()
+    expect(fake.inserted).toEqual([
+      {
+        table: 'not_to_dos',
+        row: { title: 'Expense report', project_id: null, activity_id: 'a2', when_at: null, estimate_minutes: 180 },
+      },
+    ])
     expect(router.state.location.pathname).toBe('/')
   })
 })
